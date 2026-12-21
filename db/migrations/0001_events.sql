@@ -218,6 +218,29 @@ create index if not exists metrics_public_idx on metrics (visibility, as_of desc
 
 -- ---------------------------------------------------------------- meta
 
+-- The fleet itself. One row per agent, written by the same path as everything else, so a
+-- change of task is an event like any other and the floor reads current state, not a copy.
+create table if not exists agents (
+  scope      text not null default 'personal',
+  id         text not null,
+  name       text not null,
+  zone       text not null,
+  state      text not null default 'idle',
+  task       text,
+  lane       text,
+  since      timestamptz,
+  last_event text,
+  created_by text not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  seq        integer not null default 1,
+  visibility text not null default 'private',
+  primary key (scope, id),
+  constraint agents_state_chk check (state in ('working', 'waiting', 'blocked', 'idle', 'done')),
+  constraint agents_zone_chk check (zone in ('research', 'content', 'build', 'ops')),
+  constraint agents_visibility_chk check (visibility in ('private', 'public'))
+);
+
 create table if not exists meta (
   key        text primary key,
   value      jsonb not null,
@@ -243,8 +266,14 @@ create table if not exists entity_types (
   created_by_column text not null default 'created_by',
   created_at_column text,
   constraint entity_types_table_chk check (table_name in
-    ('tasks', 'content_items', 'runs', 'approvals', 'people', 'metrics'))
+    ('tasks', 'content_items', 'runs', 'approvals', 'people', 'metrics', 'agents'))
 );
+
+-- An install that ran an earlier version of this file: the check constraint is replaced,
+-- not edited in place.
+alter table entity_types drop constraint if exists entity_types_table_chk;
+alter table entity_types add constraint entity_types_table_chk check (table_name in
+  ('tasks', 'content_items', 'runs', 'approvals', 'people', 'metrics', 'agents'));
 
 insert into entity_types (entity_type, table_name, columns, required, created_at_column) values
   ('task', 'tasks',
@@ -264,7 +293,10 @@ insert into entity_types (entity_type, table_name, columns, required, created_at
    array['name'], 'created_at'),
   ('metric', 'metrics',
    array['metric', 'value', 'as_of', 'source'],
-   array['metric', 'value', 'as_of'], 'created_at')
+   array['metric', 'value', 'as_of'], 'created_at'),
+  ('agent', 'agents',
+   array['name', 'zone', 'state', 'task', 'lane', 'since', 'last_event'],
+   array['name', 'zone'], null)
 on conflict (entity_type) do update set
   table_name = excluded.table_name,
   columns = excluded.columns,
