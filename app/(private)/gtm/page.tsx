@@ -37,13 +37,16 @@ const ZONES: { id: FloorAgent["zone"]; label: string }[] = [
 // Figures sit ~2x the mockup size and every one carries its name underneath, so the room
 // reads without a legend lookup. 25 agents is the design case, not the exception.
 const W = 1440;
-const COL = 340;
-const ROW = 96;
-const TOP = 250;
+const H = 660;
+const COL = 336;
+const PITCH = 96;
+const MID = 400; // every column is centred on this line, so a 9-agent room and a 4-agent room balance
 
-function seat(zoneIndex: number, i: number) {
-  const x = 54 + zoneIndex * COL + (i % 2) * 158;
-  const y = TOP + Math.floor(i / 2) * ROW;
+function seat(zoneIndex: number, i: number, count: number) {
+  const rows = Math.ceil(count / 2);
+  const top = MID - ((rows - 1) * PITCH) / 2;
+  const x = 62 + zoneIndex * COL + (i % 2) * 156;
+  const y = top + Math.floor(i / 2) * PITCH;
   return { x, y };
 }
 
@@ -51,13 +54,13 @@ function Figure({ agent, x, y }: { agent: FloorAgent; x: number; y: number }) {
   const c = STATE_COLOR[agent.state];
   const dim = agent.state === "idle";
   return (
-    <g transform={`translate(${x} ${y})`} opacity={dim ? 0.55 : 1}>
+    <g transform={`translate(${x} ${y})`} opacity={dim ? 0.42 : 1}>
       <ellipse cx="0" cy="10" rx="30" ry="9" fill="#000" opacity="0.5" />
       <polygon points="-30,2 0,-14 30,2 0,18" fill="#15151f" stroke="#2c2c3b" />
       <polygon points="-30,2 0,18 0,24 -30,8" fill="#101018" stroke="#2c2c3b" />
       <polygon points="30,2 0,18 0,24 30,8" fill="#0b0b12" stroke="#2c2c3b" />
-      {agent.state === "working" && <circle cx="0" cy="-34" r="20" fill={c} opacity="0.12" />}
-      <circle cx="0" cy="-34" r="8" fill={c} />
+      {agent.state === "working" && <circle cx="0" cy="-34" r="26" fill={c} opacity="0.22" />}
+      <circle cx="0" cy="-34" r="8.5" fill={c} />
       <path d="M-11 -26 q11 -14 22 0 l5 26 q-16 7 -32 0 z" fill={c} opacity={dim ? 0.18 : 0.34} stroke={c} strokeWidth="1" />
       <rect x="-8" y="-20" width="16" height="10" rx="1.5" fill={c} opacity="0.9" />
       <text y="40" textAnchor="middle" fontSize="10.5" fill={dim ? "#8a8a99" : "#e8e8f0"} fontWeight="600">
@@ -132,33 +135,46 @@ export default async function FloorPage() {
         </div>
       </div>
 
-      <svg viewBox={`0 0 ${W} 600`} width="100%" className="block">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block">
         <defs>
           <radialGradient id="floorGlow" cx="50%" cy="40%" r="60%">
             <stop offset="0%" stopColor="#171724" />
             <stop offset="100%" stopColor="#08080b" />
           </radialGradient>
         </defs>
-        <rect width={W} height="600" fill="url(#floorGlow)" rx="12" />
+        <rect width={W} height={H} fill="url(#floorGlow)" rx="12" />
         {byZone.map((z, zi) => (
           <g key={z.id}>
-            <text x={46 + zi * COL} y={TOP - 96} fontSize="10" letterSpacing="2.4" fill="#5f5f72">
+            <text x={62 + zi * COL} y={150} fontSize="10" letterSpacing="2.4" fill="#5f5f72">
               {z.label}
             </text>
-            <line
-              x1={46 + zi * COL - 12}
-              y1={TOP - 108}
-              x2={46 + zi * COL + 300}
-              y2={TOP - 108}
-              stroke="#1e1e29"
-            />
+            <line x1={62 + zi * COL - 12} y1={126} x2={62 + zi * COL + 300} y2={126} stroke="#1e1e29" />
             {z.agents.map((a, i) => {
-              const { x, y } = seat(zi, i);
+              const { x, y } = seat(zi, i, z.agents.length);
               return <Figure key={a.id} agent={a} x={x} y={y} />;
             })}
           </g>
         ))}
       </svg>
+
+      <section className="rounded-xl border border-white-300/30">
+        <h2 className="border-b border-white-300/30 px-4 py-2 text-[10px] uppercase tracking-wider text-white-200/60">
+          Picked up or finished in the last hour
+        </h2>
+        {floor.moves.length === 0 ? (
+          <p className="px-4 py-3 text-sm text-white-200">Nothing moved in the last hour.</p>
+        ) : (
+          <ul className="divide-y divide-white-300/20">
+            {floor.moves.map((m, i) => (
+              <li key={i} className="flex flex-wrap items-baseline gap-3 px-4 py-2 text-sm">
+                <span className="text-white-200">{fmtIst(m.at)}</span>
+                <span className="text-white">{m.actor}</span>
+                <span className="text-white-200">{m.what}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

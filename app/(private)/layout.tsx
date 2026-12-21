@@ -42,7 +42,7 @@ export default async function PrivateLayout({ children }: { children: React.Reac
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <main className="mx-auto max-w-[1440px] px-6 py-6">{children}</main>
     </div>
   );
 }
