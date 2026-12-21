@@ -10,7 +10,11 @@
  * Safe to run twice: the migration is idempotent and seeding writes by id, not by insert.
  *
  * Nothing here prints the connection string. Only the host is ever named.
+ *
+ * It reads .env.local itself, because a bare node script does not get what Next.js loads.
+ * Precedence is Next.js's: a real environment variable beats .env.local, which beats .env.
  */
+import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +22,65 @@ import { neon } from "@neondatabase/serverless";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MIGRATION = "db/migrations/0001_events.sql";
+
+/* ------------------------------------------------------------------ env files */
+
+// A small .env parser: KEY=value, quoted values, an `export ` prefix, blank lines and
+// comments. No dependency, and nothing is echoed.
+function parseEnvFile(text) {
+  const values = {};
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const match = /^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(line);
+    if (!match) continue;
+    let value = match[2].trim();
+    const quoted =
+      (value.startsWith('"') && value.endsWith('"') && value.length > 1) ||
+      (value.startsWith("'") && value.endsWith("'") && value.length > 1);
+    if (quoted) {
+      const quote = value[0];
+      value = value.slice(1, -1);
+      if (quote === '"') {
+        value = value
+          .replace(/\\n/g, "\n")
+          .replace(/\\r/g, "\r")
+          .replace(/\\t/g, "\t")
+          .replace(/\\"/g, '"')
+          .replace(/\\\\/g, "\\");
+      }
+    } else {
+      const comment = value.search(/\s#/);
+      if (comment !== -1) value = value.slice(0, comment).trim();
+    }
+    values[match[1]] = value;
+  }
+  return values;
+}
+
+// .env first, then .env.local on top of it. A variable already in the real environment
+// wins over both, which is the order Next.js uses.
+function loadEnvFiles() {
+  const shellKeys = new Set(Object.keys(process.env));
+  let source = shellKeys.has("DATABASE_URL") && process.env.DATABASE_URL ? "the environment" : null;
+
+  // Files are read in order and each one overrides the previous, unless the key was
+  // already in the real environment.
+  for (const name of [".env", ".env.local"]) {
+    const file = path.join(ROOT, name);
+    if (!existsSync(file)) continue;
+    const parsed = parseEnvFile(readFileSync(file, "utf8"));
+    for (const [key, value] of Object.entries(parsed)) {
+      if (shellKeys.has(key)) continue;
+      process.env[key] = value;
+      if (key === "DATABASE_URL") source = name;
+    }
+  }
+
+  return source;
+}
+
+const envSource = loadEnvFiles();
 const SCOPE = "personal";
 const ACTOR = "setup";
 
@@ -35,6 +98,8 @@ function scrub(value) {
 function step(label, detail) {
   process.stdout.write(`${label.padEnd(12)} ${detail}\n`);
 }
+
+if (envSource) step("Env", `DATABASE_URL from ${envSource}`);
 
 /* ------------------------------------------------------------------ the connection */
 
