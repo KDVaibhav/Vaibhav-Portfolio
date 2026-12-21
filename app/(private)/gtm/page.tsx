@@ -38,6 +38,9 @@ const ZONES: { id: FloorAgent["zone"]; label: string }[] = [
 // reads without a legend lookup. 25 agents is the design case, not the exception.
 const W = 1440;
 const H = 700;
+// The drawing occupies y 140-684; cropping to it fills the frame instead of leaving a
+// blank band above the floor.
+const CROP = { y: 132, h: 560 };
 const ROOMS = 4;
 const PITCH = 96;
 const MID = 430; // rooms are centred on this line, so a 9-agent room and a 4-agent room balance
@@ -57,38 +60,42 @@ function seat(zoneIndex: number, i: number, count: number) {
   return { x, y };
 }
 
-// The slab a room stands on: an isometric patch with a faint grid, so the figures stand in
-// a room rather than floating in a void.
-function Slab({ zoneIndex, count }: { zoneIndex: number; count: number }) {
-  const rows = Math.ceil(count / 2);
-  const top = MID - ((rows - 1) * PITCH) / 2;
-  const y0 = top - 84;
-  const y1 = top + (rows - 1) * PITCH + 56;
-  const cx = roomCentre(zoneIndex);
-  const half = 152;
-  const d = `M${cx - half},${y0 + SKEW} L${cx + half},${y0 - SKEW} L${cx + half},${y1 - SKEW} L${cx - half},${y1 + SKEW} Z`;
-  const clip = `slab-${zoneIndex}`;
+// One floor under all four rooms: a single isometric plane with a grid, a lip along the
+// front edge so it reads as a slab with thickness, and a divider where one room ends and
+// the next begins. The figures stand on it rather than floating in a void.
+const FLOOR = { x0: 36, x1: W - 36, top: 158, bottom: H - 46, skew: 18 };
+
+function Floor() {
+  const { x0, x1, top, bottom, skew } = FLOOR;
+  const d = `M${x0},${top + skew} L${x1},${top - skew} L${x1},${bottom - skew} L${x0},${bottom + skew} Z`;
+  const lip = `M${x0},${bottom + skew} L${x1},${bottom - skew} L${x1},${bottom - skew + 12} L${x0},${bottom + skew + 12} Z`;
   const verticals = [];
-  for (let gx = cx - half + 44; gx < cx + half; gx += 44) {
-    verticals.push(<line key={`v${gx}`} x1={gx} y1={y0 + SKEW} x2={gx} y2={y1 + SKEW} />);
+  for (let x = x0 + 44; x < x1; x += 44) {
+    verticals.push(<line key={`v${x}`} x1={x} y1={top + skew} x2={x} y2={bottom + skew} />);
   }
-  const horizontals = [];
-  for (let gy = y0 + SKEW + 40; gy < y1 + SKEW; gy += 40) {
-    horizontals.push(<line key={`h${gy}`} x1={cx - half} y1={gy} x2={cx + half} y2={gy - SKEW * 2} />);
+  const sloped = [];
+  for (let y = top + skew + 40; y < bottom + skew; y += 40) {
+    sloped.push(<line key={`h${y}`} x1={x0} y1={y} x2={x1} y2={y - skew * 2} />);
   }
+  const dividers = [1, 2, 3].map((k) => {
+    const x = (W / ROOMS) * k;
+    return <line key={`d${k}`} x1={x} y1={top - skew + 4} x2={x} y2={bottom - skew + 4} stroke="#2b2b3d" strokeWidth="1.5" />;
+  });
   return (
     <g>
       <defs>
-        <clipPath id={clip}>
+        <clipPath id="floor">
           <path d={d} />
         </clipPath>
       </defs>
-      <path d={d} fill="#0d0d16" stroke="#262636" />
-      <g clipPath={`url(#${clip})`} stroke="#1b1b28" strokeWidth="1">
+      <path d={d} fill="#0c0c15" />
+      <g clipPath="url(#floor)" stroke="#191924" strokeWidth="1">
         {verticals}
-        {horizontals}
+        {sloped}
       </g>
-      <path d={d} fill="none" stroke="#262636" />
+      <g clipPath="url(#floor)">{dividers}</g>
+      <path d={d} fill="none" stroke="#2b2b3d" strokeWidth="1.2" />
+      <path d={lip} fill="#13131e" stroke="#2b2b3d" strokeWidth="1" />
     </g>
   );
 }
@@ -176,21 +183,21 @@ export default async function FloorPage() {
         </div>
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block">
+      <svg viewBox={`0 ${CROP.y} ${W} ${CROP.h}`} width="100%" className="block">
         <defs>
           <radialGradient id="floorGlow" cx="50%" cy="40%" r="60%">
             <stop offset="0%" stopColor="#171724" />
             <stop offset="100%" stopColor="#08080b" />
           </radialGradient>
         </defs>
-        <rect width={W} height={H} fill="url(#floorGlow)" rx="12" />
+        <rect x={0} y={CROP.y} width={W} height={CROP.h} fill="url(#floorGlow)" rx="12" />
+        <Floor />
         {byZone.map((z, zi) => (
           <g key={z.id}>
-            <text x={roomCentre(zi)} y={148} textAnchor="middle" fontSize="10" letterSpacing="2.4" fill="#5f5f72">
+            <text x={roomCentre(zi)} y={186} textAnchor="middle" fontSize="10" letterSpacing="2.6" fill="#6a6a80">
               {z.label}
             </text>
-            <line x1={roomCentre(zi) - 152} y1={126} x2={roomCentre(zi) + 152} y2={126} stroke="#1e1e29" />
-            <Slab zoneIndex={zi} count={z.agents.length} />
+
             {z.agents.map((a, i) => {
               const { x, y } = seat(zi, i, z.agents.length);
               return <Figure key={a.id} agent={a} x={x} y={y} />;
@@ -201,13 +208,13 @@ export default async function FloorPage() {
 
       <section className="rounded-xl border border-white-300/30">
         <h2 className="border-b border-white-300/30 px-4 py-2 text-[10px] uppercase tracking-wider text-white-200/60">
-          Picked up or finished in the last hour
+          {floor.moves.length === 0 ? "Nothing moved in the last hour · the last three moves" : "Picked up or finished in the last hour"}
         </h2>
-        {floor.moves.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-white-200">Nothing moved in the last hour.</p>
+        {floor.moves.length === 0 && floor.recent.length === 0 ? (
+          <p className="px-4 py-3 text-sm text-white-200">Nothing has moved yet.</p>
         ) : (
           <ul className="divide-y divide-white-300/20">
-            {floor.moves.map((m, i) => (
+            {(floor.moves.length === 0 ? floor.recent : floor.moves).map((m, i) => (
               <li key={i} className="flex flex-wrap items-baseline gap-3 px-4 py-2 text-sm">
                 <span className="text-white-200">{fmtIst(m.at)}</span>
                 <span className="text-white">{m.actor}</span>
