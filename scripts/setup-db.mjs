@@ -14,6 +14,7 @@
  * It reads .env.local itself, because a bare node script does not get what Next.js loads.
  * Precedence is Next.js's: a real environment variable beats .env.local, which beats .env.
  */
+import dns from "node:dns";
 import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -99,6 +100,64 @@ function step(label, detail) {
   process.stdout.write(`${label.padEnd(12)} ${detail}\n`);
 }
 
+// A fetch failure is a TypeError whose real reason is one or two levels down. Pull the
+// interesting fields out of the cause chain so the message names the actual problem.
+function fetchCauses(error) {
+  const seen = new Set();
+  const structured = [];
+  const messages = [];
+
+  const walk = (value, depth) => {
+    if (!value || depth > 4 || seen.has(value)) return;
+    seen.add(value);
+
+    if (Array.isArray(value.errors) && value.errors.length) {
+      for (const inner of value.errors) walk(inner, depth + 1);
+      return;
+    }
+
+    const bits = [];
+    const add = (label, field) => {
+      if (field !== undefined && field !== null && field !== "") bits.push(`${label} ${field}`);
+    };
+    add("code", value.code);
+    add("errno", value.errno);
+    add("syscall", value.syscall);
+    add("host", value.hostname);
+    add("address", value.address);
+    add("port", value.port);
+    if (bits.length) structured.push(scrub(bits.join(", ")));
+    else if (value.message) messages.push(scrub(value.message));
+
+    // The driver wraps a fetch failure in its own Error and keeps the original on
+    // sourceError; fetch itself keeps the system error on cause.
+    walk(value.cause, depth + 1);
+    walk(value.sourceError, depth + 1);
+  };
+
+  walk(error, 0);
+  const lines = structured.length ? structured : messages;
+  return [...new Set(lines)];
+}
+
+// The distinction he was never told: a broken network is not a wrong connection string.
+function networkVerdict(causes) {
+  const text = causes.join(" ");
+  if (/ENOTFOUND|EAI_AGAIN|EAI_NODATA/.test(text)) {
+    return "This is a DNS failure: the host did not resolve from this machine. Not a wrong URL.";
+  }
+  if (/ETIMEDOUT|ETIMEOUT|ECONNRESET|UND_ERR_CONNECT_TIMEOUT/.test(text)) {
+    return "This is a network failure: the connection timed out. Not a wrong URL.";
+  }
+  if (/ENETUNREACH|EHOSTUNREACH|ECONNREFUSED|UND_ERR_SOCKET/.test(text)) {
+    return "This is a network failure: the address was unreachable from this machine. Not a wrong URL.";
+  }
+  if (/CERT|TLS|SSL|SELF_SIGNED/.test(text)) {
+    return "This is a TLS failure: the certificate was not accepted. Check the sslmode in the URL.";
+  }
+  return "";
+}
+
 if (envSource) step("Env", `DATABASE_URL from ${envSource}`);
 
 /* ------------------------------------------------------------------ the connection */
@@ -137,7 +196,28 @@ if (!looksNeon) {
   );
 }
 
+// -- network ---------------------------------------------------------------------------
+// Some networks carry IPv4 but not IPv6. Node prefers the AAAA record by default, and the
+// failure surfaces as a bare "fetch failed" that says nothing about the real cause.
+let ipv4First = false;
+try {
+  dns.setDefaultResultOrder("ipv4first");
+  ipv4First = true;
+} catch {
+  ipv4First = false;
+}
+step("DNS", ipv4First ? "IPv4 addresses first" : "default order (this Node has no setDefaultResultOrder)");
+
 // -- driver ----------------------------------------------------------------------------
+// The client builds its request URL from the endpoint name, so on a failure it is worth
+// naming the host it actually called. This wraps fetch to remember it; it does not change
+// the request.
+let lastFetchUrl = null;
+const realFetch = globalThis.fetch;
+globalThis.fetch = (input, init) => {
+  lastFetchUrl = typeof input === "string" ? input : input?.url ?? null;
+  return realFetch(input, init);
+};
 // One statement per call: the Neon HTTP driver takes a single query, so the migration is
 // split before it is sent.
 const sql = neon(raw.trim());
@@ -149,7 +229,16 @@ step("Endpoint", host);
 try {
   await query("select 1 as reachable");
 } catch (e) {
-  stop(`Could not reach ${host}.\n${scrub(e)}\nCheck the connection string is complete and the project is awake.`);
+  const causes = fetchCauses(e);
+  const verdict = networkVerdict(causes);
+  stop(
+    `Could not reach ${host}.\n` +
+      (lastFetchUrl ? `cause        request ${scrub(lastFetchUrl)}\n` : "") +
+      causes.map((c) => `cause        ${c}`).join("\n") +
+      (causes.length ? "\n" : "") +
+      (verdict ? `${verdict}\n` : "") +
+      "Check the connection string is complete and the project is awake.",
+  );
 }
 step("Reachable", "yes");
 

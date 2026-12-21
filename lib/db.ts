@@ -1,5 +1,16 @@
+import dns from "node:dns";
 import { neon } from "@neondatabase/serverless";
 import type { NeonQueryFunction } from "@neondatabase/serverless";
+
+// Some networks carry IPv4 but not IPv6. Node prefers the AAAA record by default, and a
+// host that only answers on IPv4 then fails with a bare "fetch failed" that says nothing
+// about why. This is the single place the client is built, so one call here covers every
+// page and route. Guarded because a runtime may not expose it.
+try {
+  dns.setDefaultResultOrder("ipv4first");
+} catch {
+  // Leave the default order alone.
+}
 
 // Neon over HTTP, which is what the serverless runtime wants: one fetch per query, no
 // TCP pool to exhaust, and no connection to keep warm between invocations. The
