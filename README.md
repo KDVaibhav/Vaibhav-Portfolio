@@ -2,23 +2,46 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Three things before the app is useful: Node 20+, a Neon database, and a GitHub OAuth app.
+After that it is one command.
+
+### 1. A database
+
+Create a project at [neon.tech](https://neon.tech) and copy the connection string it gives
+you (`postgresql://...@ep-....neon.tech/neondb?sslmode=require`). A local Postgres will not
+work: the app talks to Neon over HTTP, so `postgresql://postgres@127.0.0.1:5432/...` fails
+at the first query however correct it looks in `psql`.
+
+### 2. Local environment
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill in `DATABASE_URL` with the Neon string, `AUTH_SECRET` with `openssl rand -base64 32`,
+and the GitHub OAuth values described under [Who gets in](#who-gets-in).
+`GITHUB_ALLOWED_USER_IDS` is your numeric GitHub id; empty means nobody gets in.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Database, in one command
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+pnpm setup:db
+```
+
+That applies `db/migrations/0001_events.sql`, seeds the 25 agents in their four zones
+through `entity_apply` - the same write path the app uses - and prints what it did. Running
+it twice changes nothing: the migration is idempotent and the seed writes by id, so a
+second run finds every agent already there. It refuses a `DATABASE_URL` that is missing,
+malformed, or not a Neon endpoint, and it never prints the connection string.
+
+### 4. Run it
+
+```bash
+pnpm dev
+```
+
+[http://localhost:3000](http://localhost:3000) is the public site. Sign in with GitHub and
+open `/gtm` for the floor and `/gtm/board` for the board.
 
 ## Learn More
 
@@ -155,7 +178,7 @@ projection and reports rows that disagree with their events.
 Apply it once, against the database Neon gives you:
 
 ```bash
-psql "$DATABASE_URL" -f db/migrations/0001_events.sql
+pnpm setup:db
 ```
 
 ### Environment variables
@@ -175,7 +198,7 @@ are project environment variables.
 The GitHub OAuth app needs one callback URL: `https://<your-domain>/api/auth/callback/github`.
 For local work add `http://localhost:3000/api/auth/callback/github` too.
 
-Local run: `cp .env.example .env.local`, fill it in, `npm run dev`.
+Local run: `cp .env.example .env.local`, fill it in, `pnpm setup:db`, `pnpm dev`.
 
 ### Not ported yet
 

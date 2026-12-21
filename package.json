@@ -9,7 +9,8 @@
     "lint": "next lint",
     "prebuild": "node scripts/check-public-boundary.mjs",
     "check:boundary": "node scripts/check-public-boundary.mjs",
-    "check:boundary:self": "node scripts/check-public-boundary.mjs --self-test"
+    "check:boundary:self": "node scripts/check-public-boundary.mjs --self-test",
+    "setup:db": "node scripts/setup-db.mjs"
   },
   "dependencies": {
     "@lottiefiles/react-lottie-player": "^3.6.0",
