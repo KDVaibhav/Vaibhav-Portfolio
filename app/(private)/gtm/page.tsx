@@ -37,17 +37,60 @@ const ZONES: { id: FloorAgent["zone"]; label: string }[] = [
 // Figures sit ~2x the mockup size and every one carries its name underneath, so the room
 // reads without a legend lookup. 25 agents is the design case, not the exception.
 const W = 1440;
-const H = 660;
-const COL = 336;
+const H = 700;
+const ROOMS = 4;
 const PITCH = 96;
-const MID = 400; // every column is centred on this line, so a 9-agent room and a 4-agent room balance
+const MID = 430; // rooms are centred on this line, so a 9-agent room and a 4-agent room balance
+const SKEW = 26; // how far the back edge of a floor slab sits above its front edge
+
+// Four rooms, evenly spaced: each takes one quarter of the width and its two seats are
+// centred inside its own slab, so the rhythm is the same whatever each room holds.
+function roomCentre(zoneIndex: number) {
+  return (W / ROOMS) * (zoneIndex + 0.5);
+}
 
 function seat(zoneIndex: number, i: number, count: number) {
   const rows = Math.ceil(count / 2);
   const top = MID - ((rows - 1) * PITCH) / 2;
-  const x = 62 + zoneIndex * COL + (i % 2) * 156;
+  const x = roomCentre(zoneIndex) + (i % 2 ? 72 : -72);
   const y = top + Math.floor(i / 2) * PITCH;
   return { x, y };
+}
+
+// The slab a room stands on: an isometric patch with a faint grid, so the figures stand in
+// a room rather than floating in a void.
+function Slab({ zoneIndex, count }: { zoneIndex: number; count: number }) {
+  const rows = Math.ceil(count / 2);
+  const top = MID - ((rows - 1) * PITCH) / 2;
+  const y0 = top - 84;
+  const y1 = top + (rows - 1) * PITCH + 56;
+  const cx = roomCentre(zoneIndex);
+  const half = 152;
+  const d = `M${cx - half},${y0 + SKEW} L${cx + half},${y0 - SKEW} L${cx + half},${y1 - SKEW} L${cx - half},${y1 + SKEW} Z`;
+  const clip = `slab-${zoneIndex}`;
+  const verticals = [];
+  for (let gx = cx - half + 44; gx < cx + half; gx += 44) {
+    verticals.push(<line key={`v${gx}`} x1={gx} y1={y0 + SKEW} x2={gx} y2={y1 + SKEW} />);
+  }
+  const horizontals = [];
+  for (let gy = y0 + SKEW + 40; gy < y1 + SKEW; gy += 40) {
+    horizontals.push(<line key={`h${gy}`} x1={cx - half} y1={gy} x2={cx + half} y2={gy - SKEW * 2} />);
+  }
+  return (
+    <g>
+      <defs>
+        <clipPath id={clip}>
+          <path d={d} />
+        </clipPath>
+      </defs>
+      <path d={d} fill="#0d0d16" stroke="#262636" />
+      <g clipPath={`url(#${clip})`} stroke="#1b1b28" strokeWidth="1">
+        {verticals}
+        {horizontals}
+      </g>
+      <path d={d} fill="none" stroke="#262636" />
+    </g>
+  );
 }
 
 function Figure({ agent, x, y }: { agent: FloorAgent; x: number; y: number }) {
@@ -63,11 +106,9 @@ function Figure({ agent, x, y }: { agent: FloorAgent; x: number; y: number }) {
       <circle cx="0" cy="-34" r="8.5" fill={c} />
       <path d="M-11 -26 q11 -14 22 0 l5 26 q-16 7 -32 0 z" fill={c} opacity={dim ? 0.18 : 0.34} stroke={c} strokeWidth="1" />
       <rect x="-8" y="-20" width="16" height="10" rx="1.5" fill={c} opacity="0.9" />
-      <text y="40" textAnchor="middle" fontSize="10.5" fill={dim ? "#8a8a99" : "#e8e8f0"} fontWeight="600">
+      <title>{`${agent.name} · ${STATE_LABEL[agent.state]}${agent.task ? ` · ${agent.task}` : ""}`}</title>
+      <text y="40" textAnchor="middle" fontSize="11" fill={dim ? "#8a8a99" : "#e8e8f0"} fontWeight="600">
         {agent.name}
-      </text>
-      <text y="54" textAnchor="middle" fontSize="9.5" fill="#8b8b9a">
-        {agent.task ? (agent.task.length > 24 ? `${agent.task.slice(0, 23)}…` : agent.task) : STATE_LABEL[agent.state]}
       </text>
     </g>
   );
@@ -145,10 +186,11 @@ export default async function FloorPage() {
         <rect width={W} height={H} fill="url(#floorGlow)" rx="12" />
         {byZone.map((z, zi) => (
           <g key={z.id}>
-            <text x={62 + zi * COL} y={150} fontSize="10" letterSpacing="2.4" fill="#5f5f72">
+            <text x={roomCentre(zi)} y={148} textAnchor="middle" fontSize="10" letterSpacing="2.4" fill="#5f5f72">
               {z.label}
             </text>
-            <line x1={62 + zi * COL - 12} y1={126} x2={62 + zi * COL + 300} y2={126} stroke="#1e1e29" />
+            <line x1={roomCentre(zi) - 152} y1={126} x2={roomCentre(zi) + 152} y2={126} stroke="#1e1e29" />
+            <Slab zoneIndex={zi} count={z.agents.length} />
             {z.agents.map((a, i) => {
               const { x, y } = seat(zi, i, z.agents.length);
               return <Figure key={a.id} agent={a} x={x} y={y} />;
