@@ -100,7 +100,7 @@ function Floor() {
   );
 }
 
-function Figure({ agent, x, y }: { agent: FloorAgent; x: number; y: number }) {
+function Figure({ agent, x, y }: { agent: FleetAgent; x: number; y: number }) {
   const c = STATE_COLOR[agent.state];
   const dim = agent.state === "idle";
   return (
