@@ -35,7 +35,7 @@ export default async function PrivateLayout({ children }: { children: React.Reac
               Schedules
             </Link>
             <span className="text-white-200/40">/</span>
-            <Link href="/gtm/briefs" className="font-medium text-white">
+            <Link href="/gtm/briefs" className="text-white-200 transition-colors hover:text-white">
               Briefs
             </Link>
           </nav>
