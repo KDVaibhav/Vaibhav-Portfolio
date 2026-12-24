@@ -56,6 +56,7 @@ How to read the tags. Most rules below come from an instruction he gave, and are
 18. No invented facts. Every number needs a named source and a date; if it cannot be sourced, leave it out or say it is unverified. **(his rule)**
 19. Label a claim as confirmed, reported or developing, and name the source as a primary source or a wire. **[repo rule]**
 20. Never name his employer, his own startups, or their products, domains and handles anywhere in this repository, its copy, or anything published from it. His own lessons from those places are allowed, written generically and unnamed. If you need the list, ask him. **(his rule)**
+    - Open question, not a rule: as written this covers the whole tree, and the tree does not follow it. `content/README.md` records his decision 2A that WareIQ may be named, `data/index.ts` names it in the work history the portfolio shows, and `docs/me/PERSONAL-TRUTH.md` names it. He has not said whether the rule narrows to the brand copy or the CV changes. Ask before you remove a name from published content, and ask before you add one.
 21. Nothing may read as being about his employer's internals. Engineering stories are told as generic systems. **(his rule)**
 22. No location in public copy: no hometown, no city, no address. **(his rule)**
 23. Personal life stays out: no calendar, hobbies, trips, private messages, or anything from a personal account, in this repository. **[default]**
@@ -76,9 +77,9 @@ How to read the tags. Most rules below come from an instruction he gave, and are
 - `components/ui/` holds primitives; `components/` holds the page sections.
 - `tailwind.config.ts` holds the design tokens and `app/globals.css` the global styles. Keep to the existing tokens rather than adding one-off colours.
 - `app/layout.tsx` sets the Inter font, the metadata and a `next-themes` provider defaulting to dark.
-- Sentry is wired through `sentry.client.config.ts`, `sentry.edge.config.ts`, `sentry.server.config.ts` and `instrumentation.ts`. Do not remove it, and do not add a second error reporter.
-- `app/sentry-example-page/` and `app/api/sentry-example-api/` are Sentry's own sample route. Leave them alone unless the task is about Sentry.
-- Before you push: `npm run lint` and `npm run build` both clean.
+- Sentry was removed from this repo, SDK and sample routes together, rather than upgraded. Nothing reports errors today. If you add a reporter, add one, and say in the pull request that this is the first one.
+- What you can run here before you push, and what each covers: `node scripts/check-public-boundary.mjs` (the public allowlist against the tree, also `prebuild`), `node scripts/verify.mjs` (the draft gate over `content/`), `node scripts/evals/run-evals.mjs` (the rule tests and the gates). None of them compiles the app.
+- Nothing in this repo builds the app: the smoke script that ran `next build` in a temp copy was deleted with the old `ui/web` tree. So `next build` and `tsc` have to be run by hand before a merge, and a branch that has not been built is unproven no matter how many gates pass. Say which of the two you ran and what it said.
 
 ## How Instinct works in this repo
 
