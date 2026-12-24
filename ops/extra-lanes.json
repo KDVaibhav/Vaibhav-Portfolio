@@ -1,0 +1,11 @@
+{
+  "note": "Lanes that run but are not rows in SCHEDULES.md. Not covered yet: IG viral radar (four runs a day), QuackQuack. Remove an entry when its row is added to SCHEDULES.md.",
+  "lanes": [
+    {
+      "lane": "evals-daily",
+      "name": "Daily evals",
+      "cadence": "daily 10:45",
+      "time": "10:45"
+    }
+  ]
+}

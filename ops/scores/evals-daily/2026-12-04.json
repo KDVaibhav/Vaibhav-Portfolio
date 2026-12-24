@@ -1,0 +1,15 @@
+{
+  "lane": "evals-daily",
+  "date": "2026-12-04",
+  "target": "Every check passes except the known failures in evals/baseline.json; pass share stays at or above the floor",
+  "metrics": {
+    "pass_share": {
+      "value": 0.9656,
+      "min": 0.95,
+      "max": null,
+      "pass": true
+    }
+  },
+  "pass": true,
+  "judge": null
+}

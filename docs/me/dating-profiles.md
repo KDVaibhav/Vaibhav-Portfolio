@@ -1,0 +1,356 @@
+# QuackQuack profiles seen
+
+Every profile seen on Nov 25, from the QuackQuack agent's log (relayed by main, 20:46 IST). Format: `name | batch | state | note`. States: liked, skipped, skipped in error, unacted. Openers live in `dating-openers.md`. Likes only, he sends every message himself.
+
+## Profiles
+
+- Shilpa K | 1 | liked | rated a miss
+- Sunaina | 1 | liked | 24, rated ok, mehendi-colour suit at a cafe
+- Lulu | 1 | liked | rated a miss, like cannot be undone
+- Anushka | 2 | liked | rated not a match, he prefers a modern urban look, like cannot be undone
+- Reethu | 2 | liked | 25, Bangalore, blue top, star scarf
+- Nidhi | 3 | liked | 25, night auto ride, 5 photos
+- Kritika | 3 | liked | 24, moonlit bougainvillea, Facebook verified
+- Boo | 3 | liked | 23, yellow dress, mojito, friendship open to dating
+- Ruchi | 3 | liked | 25, red paisley at a function, 5 photos
+- Amisha S | 4 | liked | 24, marigolds, fairy lights, sarees, 5 photos
+- Sakshi | 4 | liked | 25, lake, jenga, cafes, Facebook verified, long-term
+- Kitten-photo profile | 1 | skipped | no face, name unknown
+- Mufsari | 1 | skipped | he said a good skip
+- Isha S | 10 | liked | 21, Bangalore, FLAG: odd bio ("Artificial Intelligence"), earlier skip now liked in the 01:30 batch
+- Git | 1 | skipped | he said a good skip
+- Sara | 1 | skipped | he said a good skip
+- Saniya | 2 | skipped in error | he said she was good: filtered, black-and-white or saree photos are fine. Cannot be found again, no name search
+- Bhumi | 2 | skipped in error | same as Saniya, cannot be found again
+- Katpie | 2 | skipped in error | same as Saniya, cannot be found again
+- Jaya M | 2 | skipped |
+- Sarina | 2 | skipped |
+- Shreya | 2 | skipped |
+- Unseen skip | 2 | skipped | seen by mistake and not assessed, name unknown
+- Namii | 10 | liked | 24, Bangalore, 1 photo so no opener, earlier skip (plain close-up selfies) now liked in the 01:30 batch
+- Preeti | 10 | liked | 23, Bangalore, back-facing, no opener, earlier skip now liked in the 01:30 batch
+- Parvati | 10 | liked | 22, Bangalore, no opener, earlier skip now liked in the 01:30 batch
+- Teena | 9 | liked | 23, Bangalore, 1 photo so no opener, liked in the 01:00 batch after an earlier skip (face hidden)
+- Dari | 9 | liked | 21, Bangalore, jersey, opener staged, liked in the 01:00 batch after an earlier skip
+- Pallavi | 4 | skipped | 23, quote image
+- Arpita D | 4 | skipped | 23, heavy filter
+- Riya | 4 | liked | 25, healthcare professional, one back-facing photo so no opener, liked after an earlier skip
+- Rehana | 4 | skipped | 24, face covered
+- Neelam | 4 | liked | 25, Bangalore, verified, only one photo so no opener, bio says looking for a non-committal relationship
+- Nikita | 5 | liked | 23, Bangalore, verified, 4 photos, opener staged
+- Krystal | 5 | liked | 22, Bangalore, verified, 2 photos, opener sent by him Nov 26 00:00 IST
+- Advi | 6 | liked | 23, Bangalore, verified, 1 photo so no opener
+- Anita | 6 | liked | 25, Bangalore, verified, 5 photos, FLAG: wears a mangalsutra while listed Single, opener not drafted yet
+- Chandu | 7 | liked | 23, Bangalore, verified, 2 photos, opener staged
+- Tima | 7 | liked | 22, Bangalore, verified, 3 photos, opener staged
+- Sanu | 9 | liked | 24, Bangalore, 1 photo so no opener, liked in the 01:00 batch
+- Ranjeeta | 8 | liked | 24, Bangalore, verified, 1 photo so no opener
+- Priya G P G | 8 | liked | 21, Bangalore, verified, FLAG: status Widowed, 1 photo so no opener
+- Anita 24 | 8 | skipped | 24, Bangalore, Facebook verified, a different Anita from the batch 6 one (23, mangalsutra). Reason: looks much older than the listed age, likely false listing
+- Ammu | 10 | skipped | 22, listed Married (01:30 batch, was pending his call)
+- Kavita K | 9 | liked | 22, Bangalore, 1 photo so no opener
+- Ayisha | 9 | liked | 25, Bangalore, opener staged
+- Purnima M | 9 | liked | 22, Bangalore, 1 photo so no opener
+- Jyo | 9 | liked | 24, Bangalore, 1 photo so no opener
+- Punam R | 9 | liked | 21, Bangalore, 1 photo so no opener
+- Muskan V | 9 | liked | 23, Bangalore, 1 photo so no opener
+- Vardhika P | 9 | liked | 24, Bangalore, 1 photo so no opener
+- Nishu | 9 | liked | 21, Bangalore, opener staged
+- Nitya | 9 | liked | 22, Bangalore, 1 photo so no opener
+- Ekanshisaii | 9 | liked | 23, Bangalore, FLAG: very polished editorial photos, possible model, 1 photo so no opener
+- Sonika | 9 | liked | 23, Bangalore, 1 photo so no opener
+- Sweety | 9 | liked | 22, Bangalore, 1 photo so no opener
+- Riya 23 | 9 | liked | 23, Bangalore, a second Riya, different from the 25-year-old healthcare Riya, 1 photo so no opener, shown again in the 01:30 batch
+- Shobha | 11 | liked | 21, Bangalore, FLAG: Single parent, mangalsutra-style necklace, was unacted, liked in the 02:00 batch
+- Janu | 10 | liked | 24, Bangalore, 1 photo so no opener
+- Shreya | 10 | liked | 23, Bangalore, opener staged
+- Payel | 10 | liked | 24, Bangalore, no opener
+- Prapthi | 10 | liked | 23, Bangalore, no opener
+- Kachna K | 10 | liked | 23, Bangalore, FLAG: listed Divorced, no opener
+- Susmita M | 10 | liked | 23, Bangalore, kitten photo only, no opener
+- Spoorthi | 10 | liked | 23, Bangalore, opener staged
+- Nikita N | 10 | liked | 21, Bangalore, a different Nikita from the 23-year-old one, no opener
+- Shruthi | 10 | liked | 24, Bangalore, opener staged
+- Vishakha K | 10 | liked | 24, Bangalore, no opener
+- Nrupa N | 10 | liked | 24, Bangalore, no opener
+- Nazma | 10 | liked | 21, Bangalore, no opener
+- Aishwarya | 10 | skipped | 22, listed Married
+- Roshni C | 10 | skipped | 21, listed Married
+- Radhika | 10 | skipped | 25, listed Married (married with kids)
+- Sonam A | 11 | liked | 24, Bangalore, opener staged
+- Anju | 11 | liked | about 21, Bangalore, no opener
+- Neha | 11 | liked | about 21, Bangalore, no opener
+- Soumi M | 11 | liked | about 21, Bangalore, no opener
+- Divya | 11 | liked | about 21, Bangalore, no opener
+- Sonai | 11 | liked | about 21, Bangalore, no opener
+- Kabita P | 11 | liked | about 21, Bangalore, FLAG: listed Single but wears sindoor and mangalsutra, no opener
+- Naina Y | 11 | liked | about 21, Bangalore, no opener
+- Anu R | 11 | liked | about 21, Bangalore, FLAG: listed Single but wears sindoor, no opener
+- Monika | 11 | liked | about 21, Bangalore, no opener
+- Vandana | 11 | liked | about 21, Bangalore, no opener
+- Ruchi 2 | 11 | liked | about 21, Bangalore, a Ruchi in the 02:00 batch, saved apart from the earlier Ruchi (25, sent), age not given, no opener
+- Ishikaa | 11 | liked | about 21, Bangalore, no opener
+- Smilyqween | 11 | liked | about 21, Bangalore, no opener
+- Sanjana | 11 | liked | about 21, Bangalore, no opener
+- Manisha | 11 | liked | about 21, Bangalore, no opener
+- Haseena | 11 | liked | about 21, Bangalore, no opener
+- Annu | 11 | liked | about 21, Bangalore, no opener
+- Neha Y | 11 | liked | about 21, Bangalore, FLAG: listed Divorced, no opener
+- Silaki | 11 | skipped | listed Married
+- Shruti S C | 11 | skipped | listed Married
+- Kanika | 12 | liked | 23, was the next card, liked in the 07:00 run Nov 26, no opener
+- Nidhi V | 12 | liked | 23, no opener (a different Nidhi from the sent one)
+- Sandhya | 12 | liked | 23, no opener
+- Priyanka | 12 | liked | 25, no opener
+- Jyotikaure | 12 | liked | 22, no opener
+- Rupali | 12 | liked | 23, no opener
+- Vanshika 25 | 12 | liked | 25, no opener
+- Juhi | 12 | liked | 23, no opener
+- Mistu | 12 | liked | 24, no opener, status not captured
+- Madhuuu | 12 | liked | 22, no opener
+- Chinnu | 12 | liked | 23, no opener, status not captured
+- Smriti B | 12 | liked | 25, no opener
+- Riruru | 12 | liked | 24, no opener
+- Nanu P N P | 12 | liked | 21, no opener
+- Pattu | 12 | liked | 21, no opener
+- Nehagowda | 12 | liked | 25, no opener
+- Nancy | 12 | liked | 22, no opener
+- Ms S | 12 | liked | 24, no opener
+- Keerti | 12 | liked | 21, no opener
+- Himanshi | 12 | liked | 23, no opener
+- Gargi | 12 | liked | 23, no opener
+- Vanshika 24 | 12 | liked | 24, no opener
+- Mehak | 12 | liked | 24, no opener
+- Suchitra S S | 12 | liked | 23, no opener
+- Sarah K | 12 | liked | 22, no opener
+- Rose | 12 | liked | 21, FLAG: liked by the script before judging; Beauty Industry, school-level education, possible fit for the uneducated rule, flag only, no opener
+- Laxmi M | 12 | skipped | listed Married
+- Kushi | 12 | skipped | listed Married
+- Vaishu | 12 | skipped | listed Married
+- Ss | 12 | skipped | listed Married
+- Sandhya 24 | 13 | liked | 24, no opener
+- Elisa | 13 | liked | 25, no opener, status not captured (Facebook badge only)
+- Vartika | 13 | liked | 25, no opener
+- Tannu | 13 | liked | 22, no opener
+- Tonu | 13 | liked | 21, no opener, status not captured (Facebook badge only)
+- Neha 24 | 13 | liked | 24, no opener
+- Laxmi 25 | 13 | liked | 25, no opener
+- Sona | 13 | liked | 21, no opener
+- Lizaa | 13 | liked | 23, no opener
+- Shreya 22 | 13 | liked | 22, no opener
+- Khushi G | 13 | liked | 22, no opener
+- Radhika 23 | 13 | liked | 23, no opener
+- Rubina | 13 | liked | 22, no opener
+- Cynthia | 13 | liked | 21, no opener
+- Arpan K | 13 | liked | 23, no opener
+- Kajal K K | 13 | liked | 23, no opener
+- Reshma | 13 | liked | 24, no opener
+- Rhea S M | 13 | liked | 25, no opener
+- Smitha | 13 | liked | 22, no opener
+- Ranju | 13 | liked | 24, no opener
+- Raksha | 13 | liked | 22, no opener
+- Pampa B | 13 | skipped | listed Married
+- Sruthi | 13 | skipped | listed Married (married with kids)
+- Mita B | 13 | skipped | listed Married
+- Muskan 25 | 14 | liked | 25, no opener
+- Ajing | 14 | liked | 22, no opener
+- Kamaraju | 14 | liked | 21, status not captured, no opener
+- Nami | 14 | liked | 21, no opener
+- Riya 23 B | 14 | liked | 23, third Riya, different from Riya 23 (batch 9) and Riya, no opener
+- Sudha 24 | 14 | liked | 24, FLAG: education Up to School Level, flag only, no opener
+- Shabbu | 14 | liked | 23, no opener
+- Sharadhi | 14 | liked | 23, no opener
+- Amrita G | 14 | liked | 24, FLAG: single parent, no opener
+- Sarika | 14 | liked | 26, FLAG: outside 21-25, Student 12th, flag only, no opener
+- Sunita K | 14 | liked | 24, no opener
+- Divya 25 | 14 | liked | 25, different from Divya (batch 11), no opener
+- Sumi | 14 | liked | 23, no opener
+- Kumkum | 14 | liked | 21, no opener
+- Vishva | 14 | liked | 24, no opener
+- Zizi | 14 | liked | 22, no opener
+- Priti | 14 | liked | 25, no opener
+- Amisha S 24 | 14 | liked | 24, distinct from the Amisha S already sent, no opener
+- Kajal 23 | 14 | liked | 23, different from Kajal K K, no opener
+- Poonam L | 14 | liked | 22, no opener
+- Sapna V | 14 | liked | 21, FLAG: listed Divorced, no opener
+- Indhu | 14 | skipped | listed Married
+- Sowmya | 14 | skipped | listed Married
+- Sudha 23 | 14 | skipped | listed Married
+- Shurbhi J | 15 | liked | 25, no opener
+- Avantika | 15 | liked | 24, no opener
+- Meghana | 15 | liked | 25, no opener
+- Varsha | 15 | liked | 25, no opener
+- Riya 25 B | 15 | liked | 25, different from Riya (batch 4), no opener
+- Gagana G | 15 | liked | 21, no opener
+- Rimpa M | 15 | liked | 23, no opener
+- Seema M | 15 | liked | 21, FLAG: divorced with kids, no opener
+- Jenny | 15 | liked | 23, no opener
+- Sinchu | 15 | liked | 23, no opener
+- Riya 25 C | 15 | liked | 25, second Riya 25 this batch, no opener
+- Diksha K | 15 | liked | 22, no opener
+- Riya 24 | 15 | liked | 24, no opener
+- Madhuri | 15 | liked | 21, status not captured, no opener
+- Rekha | 15 | liked | 25, status not captured, no opener
+- Naina 24 | 15 | liked | 24, different from Naina Y, no opener
+- Usha G | 15 | liked | 24, status not captured, no opener
+- Nazima | 15 | liked | 21, no opener
+- Ammu 25 | 15 | liked | 25, single, different from the skipped married Ammu, no opener
+- Gowramma | 15 | skipped | listed Married
+- Aporna M | 15 | skipped | listed Married
+- Sangeetha S | 15 | skipped | listed Married
+- Sunitha | 15 | skipped | listed Married
+- Pravalika | 16 | liked | 25, no opener
+- Kritika G | 16 | liked | 24, different from Kritika (batch 3), no opener
+- Deesree | 16 | liked | 23, no opener
+- Sandyaa M | 16 | liked | 25, no opener
+- Arpita P | 16 | liked | 22, no opener
+- Pihu | 16 | liked | 22, no opener
+- Jemima F | 16 | liked | 22, FLAG: divorced with kids, no opener
+- Kishori | 16 | liked | 24, no opener
+- Nush | 16 | liked | 24, no opener
+- Soumya J | 16 | liked | 23, no opener
+- Twinkle 25 | 16 | liked | 25, no opener
+- Twinkle 23 | 16 | liked | 23, no opener
+- Namrutha | 16 | liked | 24, no opener
+- Faith | 16 | liked | 24, no opener
+- Pallavi 23 B | 16 | liked | 23, different from the skipped Pallavi (batch 4) unless same person, no opener
+- Ridhi C | 16 | liked | 22, no opener
+- Riya J | 16 | liked | 24, FLAG: divorced, no opener
+- Anjali | 16 | liked | 24, status not captured, no opener
+- Rinky | 16 | liked | 23, no opener
+- Rekha 21 | 16 | liked | 21, FLAG: Homemaker, school-level education, flag only, no opener
+- Amala S | 16 | liked | 21, no opener
+- Shurthi | 16 | liked | 23, no opener
+- Shruti S C 2 | 16 | skipped | listed Married (same name as the batch 11 skip, possibly the same person)
+- Somya | 16 | skipped | listed Married
+- Shree 25 | 17 | liked | 25, status not captured, no opener
+- Juli | 17 | liked | 24, no opener
+- Soujanya M | 17 | liked | 23, no opener
+- Sujata B | 17 | liked | 22, no opener
+- Annu 23 | 17 | liked | 23, different from Annu (batch 11), no opener
+- Riya 22 | 17 | liked | 22, another Riya, no opener
+- Neha L | 17 | liked | 25, no opener
+- Khusi | 17 | liked | 25, Agriculture, status not captured, no opener
+- Poojasi | 17 | liked | 25, no opener
+- Maira | 17 | liked | 24, no opener
+- Nisha R | 17 | liked | 25, no opener
+- Sanss | 17 | liked | 25, no opener
+- Nisha 22 | 17 | liked | 22, no opener
+- Kaushlya | 17 | liked | 25, status not captured, no opener
+- Rakshitha R | 17 | liked | 21, no opener
+- Kriti S | 17 | liked | 23, no opener
+- Raika | 17 | liked | 21, FLAG: 12th/HSC, flag only, no opener
+- Tannu V | 17 | liked | 24, no opener
+- Khushiram | 17 | liked | 21, status not captured, no opener
+- Chezian | 17 | liked | 22, no opener
+- Surji P | 17 | liked | 21, FLAG: divorced, no opener
+- Riy | 17 | liked | 25, no opener
+- Sujata P | 17 | skipped | listed Married
+- Varsha 22 | 17 | skipped | listed Married
+- Rabi D | 18 | liked | 21, no opener
+- Kalivi K | 18 | liked | 24, no opener
+- Rijiya | 18 | liked | 21, status not captured, no opener
+- Nikita 23 B | 18 | liked | 23, different from Nikita (staged opener) and Nikita N, no opener
+- Kalpana | 18 | liked | 22, no opener
+- Sanjana 22 | 18 | liked | 22, different from Sanjana (batch 11), no opener
+- Mitha | 18 | liked | 23, no opener
+- Bristi | 18 | liked | 24, FLAG: divorced, no opener
+- Sabu S | 18 | liked | 23, no opener
+- Divya 23 | 18 | liked | 23, different from Divya and Divya 25, no opener
+- Najrin K K | 18 | liked | 21, no opener
+- Priya C | 18 | liked | 25, no opener
+- Sandhya 23 B | 18 | liked | 23, FLAG: divorced; possible collision with Sandhya (23, batch 12), not confirmed same, no opener
+- Riya 21 | 18 | liked | 21, no opener
+- Haritha | 18 | liked | 23, FLAG: divorced, no opener
+- Khushi 25 | 18 | liked | 25, FLAG: single parent, no opener
+- Razia | 18 | liked | 21, no opener
+- Soni V | 18 | liked | 25, no opener
+- Nithya S | 18 | skipped | listed Married
+- Rukiya K | 18 | skipped | listed Married
+- Ruchitha | 18 | skipped | listed Married
+- Gurnaz | 18 | skipped | listed Married
+- Neha S | 18 | skipped | listed Married
+- Alivi C | 18 | skipped | listed Married
+- Subh | 19 | liked | 22, no opener
+- Shreya 25 | 19 | liked | 25, different from Shreya, Shreya 22, no opener
+- Riya 22 B | 19 | liked | 22, second Riya 22, no opener
+- Anju 25 | 19 | liked | 25, maybe a repeat of Anju (batch 11, about 21), not confirmed, no opener
+- Sriya | 19 | liked | 24, FLAG: ITI/Vocational, flag only, no opener
+- Eun | 19 | liked | 23, no opener
+- Anjali 22 | 19 | liked | 22, different from Anjali (batch 16), no opener
+- Sonakshi | 19 | liked | 21, no opener
+- Vishakha R | 19 | liked | 22, no opener
+- Poorti | 19 | liked | 23, no opener
+- Soumi 22 | 19 | liked | 22, different from Soumi M, no opener
+- Shital | 19 | liked | 21, no opener
+- Arpita 24 | 19 | liked | 24, different from Arpita P, no opener
+- Anaisha | 19 | liked | 23, no opener
+- Palak | 19 | liked | 24, no opener
+- Pooja | 19 | liked | 24, FLAG: 12th/HSC, flag only, no opener
+- Arati | 19 | liked | 22, FLAG: divorced, no opener
+- Ramya G | 19 | liked | 23, no opener
+- Aniya | 19 | liked | 21, no opener
+- Kabita 21 | 19 | liked | 21, different from Kabita P, no opener
+- Roshni J | 19 | liked | 25, maybe a repeat, not confirmed, no opener
+- Pallavi 24 | 19 | liked | 24, status not captured, different from Pallavi 23 B, no opener
+- Guddu V | 19 | skipped | listed Married with kids
+- Sunita B P | 19 | skipped | listed Married with kids
+- Indumathi | 20 | liked | 21, no opener
+- Charitha C | 20 | liked | 23, no opener
+- Kavita 24 | 20 | liked | 24, different from Kavita K, no opener
+- Suffy | 20 | liked | 21, no opener
+- Sonam 22 | 20 | liked | 22, different from Sonam A, no opener
+- Sanvi G | 20 | liked | 22, no opener
+- Liza Q | 20 | liked | 21, different from Lizaa, no opener
+- Diya | 20 | liked | 23, no opener
+- Aditi | 20 | liked | 25, no opener
+- Reema | 20 | liked | 24, no opener
+- Taniya | 20 | liked | 21, no opener
+- Prachi | 20 | liked | 22, no opener
+- Nikki | 20 | liked | 23, no opener
+- Pratiksha | 20 | liked | 23, no opener
+- Pooja 22 | 20 | liked | 22, different from Pooja (24), no opener
+- Sona 22 | 20 | liked | 22, different from Sona (21), no opener
+- Puja D | 20 | liked | 21, no opener
+- Neha A | 20 | liked | 21, no opener
+- Shika | 20 | liked | 22, no opener
+- Papiya | 20 | liked | 22, no opener
+- Shardha | 20 | liked | 25, no opener
+- Priyanka 24 | 20 | skipped | listed Married
+- Manvi | 20 | skipped | listed Married
+- Amma | 20 | skipped | listed Married
+- Hiya | 21 | liked | 23, Bangalore, no opener
+- Priya 23 | 21 | liked | 23, different from Priya C and Priya G P G, Bangalore, no opener
+- Amrutha A | 21 | liked | 22, Bangalore, no opener
+- Katrina H | 21 | liked | 22, Bangalore, no opener
+- Anjalt | 21 | liked | 23, Bangalore, no opener
+- Salma S | 21 | liked | 21, Bangalore, no opener
+- Olivia | 21 | liked | 22, Bangalore, no opener
+- Kavita 22 | 21 | liked | 22, possible repeat of Kavita K (22, batch 9), not confirmed, Bangalore, no opener
+- Payal | 21 | liked | 21, deck repeated her, Bangalore, no opener
+- Sowndharya | 21 | liked | 22, FLAG: not Bangalore (Hosur), liked before the city check, no opener
+- Anshita T | 21 | liked | 22, FLAG: not Bangalore (Hoskote), liked before the city check, no opener
+- Shamini | 21 | liked | 24, FLAG: not Bangalore (Hosur), liked before the city check, no opener
+- Dari I M D | 21 | liked | 22, FLAG: not Bangalore (Haronahalli), liked before the city check, no opener
+- Meghashree | 21 | liked | 22, FLAG: not Bangalore (Agara), liked before the city check, no opener
+- Sabi | 21 | liked | 24, FLAG: not Bangalore (Orappam), liked before the city check, no opener
+- Surabhi | 21 | liked | 22, FLAG: not Bangalore (Agara), liked before the city check, no opener
+- Sanchita | 21 | skipped | listed Married
+- Durga | 21 | skipped | listed Married (Hosur)
+- Kavitha K | 21 | skipped | listed Married (Hosur)
+- Parvathi | 21 | skipped | listed Married (Mandya)
+- Samiya S | 22 | liked | 21, Bangalore, Single, FLAG: first photo very polished, possibly AI or pro shoot, flag only, no opener
+- Rakshitha S | 22 | skipped | 22, Kolar, listed Married
+- Kamni | 23 | liked | 21, Bangalore, status not captured (Facebook badge only), no opener
+- Simran | 23 | liked | 23, Bangalore, Single, no opener
+- Zoya | 24 | liked | 23, Bangalore, Single, no opener
+- Puja 25 | 24 | liked | 25, Bangalore, Single, different from Puja D, no opener
+- Prachi 24 | 24 | liked | 24, Bangalore, Single, different from Prachi (22), no opener
+- Riya 24 B | 26 | liked | 24, Bangalore, Single, second Riya 24 (different from Riya 24, batch 15 unless same person), no opener
+- Misty C | 31 | liked | 24, warm night light, hands under chin; photo count unknown, one photo seen
+- Sakshi 23 (Dec 1) | 31 | liked | 23, denim dress, pine trees; likely different from Sakshi (batch 4, 25); photo count unknown, one photo seen
+- Neha 24 (Dec 1) | 31 | liked | 24, close-up under a tree, silver jhumkas; may be the same person as Neha 24 (batch 13), not confirmed; photo count unknown, one photo seen
+- Bharti | 31 | liked | 23, red tee, teal sofa, flower headband; photo count unknown, one photo seen
+- Rupali 23 (Dec 1) | 31 | liked | 23, red skirt, cafe lights; may be the same person as Rupali (batch 12), not confirmed; photo count unknown, one photo seen
+- Disha | 31 | liked | 22, white top, wood-slat wall; photo count unknown, one photo seen
+- Yasnin | 31 | liked | 22, yellow kurta, long braid, garden; photo count unknown, one photo seen

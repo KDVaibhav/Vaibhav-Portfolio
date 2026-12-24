@@ -1,0 +1,62 @@
+{
+  "_note": "SSOT of strings that must never appear in personal content. Gate: scripts/verify.mjs, Gate 1. severity error blocks the draft, warn flags for human review. Escape hatch: a line containing 'gate-ok:<id>' skips that rule on that line only (for quoting someone accurately, never to ship a hint). His rule (2026-10-14): nothing about brrainy or equibrik may be shared, but his own understanding and lessons from those startups CAN be shared, written generically without naming either.",
+  "_pending": "Company slots filled 2026-10-14. equibrik is his own cofounded startup (CV evidence), not the employer; the current employer (WareIQ per CV) was NOT asked to be blocked. More strings (cofounders, clients) can be added as he sends them.",
+  "rules": [
+    {
+      "id": "company-name",
+      "severity": "error",
+      "pattern": "\\bbrrainy\\b",
+      "flags": "i",
+      "why": "Company name never appears in personal content (his decisions 4A and 2026-10-14)"
+    },
+    {
+      "id": "company-domain",
+      "severity": "error",
+      "pattern": "brrainy\\.com|@brrainy|brrainy_",
+      "flags": "i",
+      "why": "Company domain and handles are the same leak as the name"
+    },
+    {
+      "id": "company-misspell",
+      "severity": "warn",
+      "pattern": "\\bbrainy\\b",
+      "flags": "i",
+      "why": "Common misspelling of the company name; also a real English word, so warn only"
+    },
+    {
+      "id": "startup-equibrik",
+      "severity": "error",
+      "pattern": "\\bequibrik\\b",
+      "flags": "i",
+      "why": "EquiBrik is a startup he cofounded (CV, 2026); naming it breaks day-job stealth just like brrainy (his answer 2026-10-14)"
+    },
+    {
+      "id": "startup-equibrik-domain",
+      "severity": "error",
+      "pattern": "equibrik\\.com|@equibrik",
+      "flags": "i",
+      "why": "EquiBrik domain and handles are the same leak as the name"
+    },
+    {
+      "id": "stealth-hint",
+      "severity": "warn",
+      "pattern": "\\b(?:my|our)\\s+(?:startup|company|product|app|team)\\b",
+      "flags": "i",
+      "why": "Generic first-person startup experience is ALLOWED (his rule 2026-10-14). A human checks it names neither brrainy nor equibrik and leaks no internal detail."
+    },
+    {
+      "id": "startup-metrics",
+      "severity": "warn",
+      "pattern": "\\b(?:my|our)\\s+(?:startup|company|product|app)\\b[^.\\n]{0,80}\\b(?:revenue|arr|mrr|users|customers|raised|funding|valuation)\\b|\\b(?:revenue|arr|mrr|users|customers|raised|funding|valuation)\\b[^.\\n]{0,80}\\b(?:my|our)\\s+(?:startup|company|product|app)\\b",
+      "flags": "i",
+      "why": "Internal facts and metrics about either startup are 'about' them even unnamed (his rule 2026-10-14). Cut or generalize."
+    },
+    {
+      "id": "founder-claim",
+      "severity": "warn",
+      "pattern": "\\b(?:co-?)?founder\\b",
+      "flags": "i",
+      "why": "Founder claims tied to a name are off-limits while stealth holds. Talking about founders generally, or unnamed experience, is fine; a human checks which."
+    }
+  ]
+}

@@ -6,21 +6,20 @@ Last reviewed: 24 Dec 2026.
 
 ## What this repository is
 
-Vaibhav Agrawal's personal portfolio site. A Next.js 14 app (app router), React 18, TypeScript, Tailwind 3, with React Three Fiber, framer-motion and Sentry. `package.json` is named `portfolio`; the site metadata is "Vaibhav's Portfolio" and the layout defaults to the dark theme.
+Vaibhav Agrawal's personal portfolio site, the control room behind it, and the personal-brand system that feeds both. One Next.js 14 app (app router), React 18, TypeScript, Tailwind 3, with React Three Fiber and framer-motion. `package.json` is named `portfolio`; the site metadata is "Vaibhav's Portfolio".
 
-The `README.md` is the untouched create-next-app template. It describes Next.js, not this project. This file is the one that describes the project.
+- `app/(public)/` is the portfolio: the landing page and the timeline, reachable without signing in.
+- `app/(private)/` is the control room at `/gtm`: the agent floor and the board, behind GitHub sign-in.
+- `content/`, `docs/`, `schedules/`, `agents/`, `scripts/`, `evals/` and `ops/` are the personal-brand system: his approved facts, the draft queue, the research engines, the gates and the schedules.
 
-## Two branches, two different trees
+`README.md` describes the layout and the two hard rules. This file describes how to work here.
 
-- `main` is the portfolio site: `app/`, `components/`, `data/`, `public/`, the configs, and Sentry. This is what deploys.
-- `instinct` is **a separate application tree, not `main` plus a few commits**. It carries its own `app/` routes, `lib/`, `db/`, `scripts/`, a `pnpm-lock.yaml` beside the `package-lock.json`, and a diff against `main` of well over a hundred files.
+## Branches
 
-Consequences, and they matter more than they look:
-
-- Before you write anything, know which tree you are on: `git branch --show-current`, then `git ls-tree --name-only HEAD`.
-- A file that exists on one branch may not exist on the other. Do not assume, and do not "fix" a missing file by recreating it.
-- Do not merge the two trees to make a change fit. If a change belongs to the portfolio site, it goes on `main`'s side of history.
-- A pull request from `instinct` to `main` carries the whole second application with it. Never open one to ship a single file.
+- `main` is what deploys. Work happens on `instinct`, with one pull request against `main`, and he merges.
+- `instinct` is mid-merge: it now carries the site, the control room and the personal-brand system that used to live in a separate GTM repo. Until that pull request is merged, `main` still holds only the site, so a file you can see on `instinct` may not exist on `main`.
+- Before you write anything, know where you are: `git branch --show-current`, then `git ls-tree --name-only HEAD`.
+- One pull request from `instinct` to `main` carries everything on it. Do not open another one to ship a single file.
 
 ## Rules for any agent
 

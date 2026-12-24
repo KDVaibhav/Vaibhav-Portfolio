@@ -1,0 +1,10 @@
+{
+  "lane": "content-trends-scan",
+  "date": "2026-12-24",
+  "at": "2026-12-24T09:21+05:30",
+  "outcome": "findings",
+  "findings": 3,
+  "reported": "yes",
+  "ref": "Original aged out of the 7-day window; two opt-out/fear hooks; science lane reset by sun question; 2 drafts",
+  "agent": "personal-gtm task agent"
+}

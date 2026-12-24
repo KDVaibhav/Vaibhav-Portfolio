@@ -1,0 +1,13 @@
+{
+  "note": "Stated target per lane, scored by scripts/ops/score.mjs from files and git only. A floor breach is a finding, never a quiet pass. Changing a target is a PR the owner merges.",
+  "lanes": {
+    "evals-daily": {
+      "target": "Every check passes except the known failures in evals/baseline.json; pass share stays at or above the floor",
+      "metrics": { "pass_share": { "kind": "evals-log", "path": "evals/results.jsonl", "min": 0.95 } }
+    },
+    "daily-content-ideas": {
+      "target": "2 to 3 distinct ideas (same slug across channels counts once) dated today under content/ (owner decision 2026-11-13, 2 to 3 ideas a day)",
+      "metrics": { "ideas_today": { "kind": "daily-count", "dir": "content", "min": 2, "max": 3 } }
+    }
+  }
+}

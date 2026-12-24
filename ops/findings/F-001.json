@@ -1,0 +1,15 @@
+{
+  "id": "F-001",
+  "title": "SCHEDULES.md lists US close at 02:30; user moved it to 02:45 on 2026-11-19",
+  "source": "SCHEDULES.md",
+  "state": "fixed",
+  "owner": "main agent",
+  "first_seen": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "repeats": 0,
+  "notes": [
+    "2026-12-04: table is stale, not edited",
+    "2026-12-04: table fixed to 02:45, owner confirmed 2026-12-04"
+  ],
+  "updated": "2026-12-04"
+}
