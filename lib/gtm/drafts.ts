@@ -1,14 +1,10 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { checkDraft } from "@/scripts/lib/gate-check.mjs";
+import { DENYLIST_FILE, DRAFT_ROOT } from "./files";
 
-// What the drafts view reads. Both paths are also listed in next.config.mjs under
-// outputFileTracingIncludes, because a serverless function does not ship the repo's
-// markdown unless it is traced in. scripts/evals/check-more.mjs fails when the two
-// lists disagree, so a folder cannot be read here without being traced there.
-export const DRAFT_ROOT = "content";
-export const DENYLIST_FILE = "docs/me/denylist.json";
-export const TRACED_PATHS = [`./${DRAFT_ROOT}/**/*.md`, `./${DENYLIST_FILE}`];
+// The paths this page reads live in lib/gtm/files.ts, next to the list next.config.mjs is
+// checked against, so a folder cannot be read here without being traced for the function.
 
 export type DraftRow = {
     path: string;

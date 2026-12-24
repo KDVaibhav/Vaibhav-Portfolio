@@ -27,8 +27,16 @@ export default async function PrivateLayout({ children }: { children: React.Reac
               Board
             </Link>
             <span className="text-white-200/40">/</span>
-            <Link href="/gtm/drafts" className="font-medium text-white">
+            <Link href="/gtm/drafts" className="text-white-200 transition-colors hover:text-white">
               Drafts
+            </Link>
+            <span className="text-white-200/40">/</span>
+            <Link href="/gtm/schedules" className="text-white-200 transition-colors hover:text-white">
+              Schedules
+            </Link>
+            <span className="text-white-200/40">/</span>
+            <Link href="/gtm/briefs" className="font-medium text-white">
+              Briefs
             </Link>
           </nav>
           <div className="flex items-center gap-3 text-xs text-white-200">

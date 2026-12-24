@@ -58,31 +58,32 @@ const briefFiles = ls(bdir).filter(f => /^\d{4}-\d\d-\d\d\.md$/.test(f)).sort();
   add('engagement', `Engagement log: header, whole numbers, real post files, source and as-of date (${r.rows} rows; empty is fine)`, r, r.rows || 1, r.rows ? byFile(r.fails.map(x => x.split(':')[0])) : 1);
 }
 {
-  // The drafts view reads files at request time, so every path it reads has to be traced
-  // into the function by next.config.mjs. Without this check a new folder ships a page
-  // that renders an error in production and works locally, which is the failure mode the
-  // view is built to shout about rather than hide.
+  // Every control-room route that reads from disk declares its paths in lib/gtm/files.ts,
+  // and next.config.mjs has to ship each of them into the function. Without this check a
+  // new folder ships a page that renders an error in production and works locally.
   const fails = [];
-  const route = 'app/(private)/gtm/drafts/page.tsx';
-  const source = rd('lib/gtm/drafts.ts');
-  const constant = (name) => {
-    const m = source.match(new RegExp(`export const ${name} = "([^"]+)"`));
-    return m ? m[1] : null;
-  };
-  const draftRoot = constant('DRAFT_ROOT');
-  const denylist = constant('DENYLIST_FILE');
-  if (!draftRoot) fails.push('lib/gtm/drafts.ts: DRAFT_ROOT is not a plain string constant, so the trace check cannot read it');
-  if (!denylist) fails.push('lib/gtm/drafts.ts: DENYLIST_FILE is not a plain string constant, so the trace check cannot read it');
+  const filesSrc = rd('lib/gtm/files.ts');
+  const block = (filesSrc.match(/export const TRACED[^{]*\{([\s\S]*?)\n\};/) || [])[1] || '';
+  const entries = [...block.matchAll(/"([^"]+)"\s*:\s*\[([^\]]*)\]/g)].map((m) => ({
+    route: m[1],
+    paths: [...m[2].matchAll(/"([^"]+)"/g)].map((x) => x[1]),
+  }));
+  if (!entries.length) fails.push('lib/gtm/files.ts: could not read the TRACED map');
 
-  if (!existsSync(route)) fails.push(`${route} is missing, so the traced route has nothing to serve`);
   const config = rd('next.config.mjs');
-  const traced = (config.match(/outputFileTracingIncludes\s*:\s*\{([\s\S]*?)\}\s*,?\s*\}/) || [])[1] || '';
-  const listed = [...traced.matchAll(/"([^"]+)"|'([^']+)'/g)].map((m) => m[1] || m[2]);
-  for (const need of [`./${draftRoot}/**/*.md`, `./${denylist}`]) {
-    if (!listed.includes(need)) fails.push(`next.config.mjs: outputFileTracingIncludes for /gtm/drafts does not list ${need}, so the page would render an error in production`);
+  for (const { route, paths } of entries) {
+    if (!config.includes("'" + route + "'") && !config.includes('"' + route + '"')) {
+      fails.push('next.config.mjs: outputFileTracingIncludes has no entry for ' + route);
+    }
+    for (const path of paths) {
+      if (!config.includes(path)) {
+        fails.push('next.config.mjs: outputFileTracingIncludes for ' + route + ' does not list ' + path + ', so the page would render an error in production');
+      }
+    }
+    const page = 'app/(private)' + route + '/page.tsx';
+    if (!existsSync(page)) fails.push(page + ' is missing, so the traced route has nothing to serve');
   }
-  if (!/\/gtm\/drafts/.test(traced)) fails.push('next.config.mjs: no outputFileTracingIncludes entry keyed to /gtm/drafts');
-  add('traced', 'The drafts view reads only traced paths (next.config.mjs matches lib/gtm/drafts.ts)', { pass: !fails.length, fails });
+  add('traced', 'Control-room reads are traced: ' + entries.length + ' routes, every path in next.config.mjs', { pass: !fails.length, fails });
 }
 const failed = Object.entries(gates).filter(([, g]) => !g.metric && g.pass < g.total);
 if (process.argv.includes('--json')) {
