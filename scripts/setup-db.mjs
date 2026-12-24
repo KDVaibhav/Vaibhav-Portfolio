@@ -365,34 +365,27 @@ step("Migration", `${MIGRATION} - ${applied} statements`);
 
 /* ------------------------------------------------------------------ the fleet */
 
-// The real fleet: 25 agents in four rooms. This is the shape the floor draws.
-const AGENTS = [
-  ["a-geo", "Geopolitics lane", "research", "working", "Dec 21 brief: Hormuz talks, flows at 80%", "2026-12-21T06:25:00+05:30", "section 3 of 5"],
-  ["a-india", "India lane", "research", "working", "Winter Session opens; RBI injects 1 lakh crore", "2026-12-21T06:55:00+05:30", "two sources unconfirmed"],
-  ["a-tech", "Tech lane", "research", "working", "Chip export controls pass the Senate", "2026-12-21T08:25:00+05:30", "drafting the close"],
-  ["a-up", "UP+Shikohabad lane", "research", "working", "Kamal Yojana instalment, Varanasi Dec 22", "2026-12-21T07:35:00+05:30", "fog alert checked"],
-  ["a-us", "US close lane", "research", "idle", "no run since 02:49", "2026-12-21T02:49:00+05:30", "closed the note"],
-  ["a-trends", "Trends lane", "research", "done", "Sequel beats the original; 3 drafts staged", "2026-12-21T09:10:00+05:30", "brief filed 09:41"],
-  ["a-ideas", "Content ideas", "content", "working", "LinkedIn: the config was the bug", "2026-12-21T09:52:00+05:30", "second pass on the hook"],
-  ["a-radar", "IG radar", "content", "working", "Carousel engagement check", "2026-12-21T10:05:00+05:30", "top 50 reels pulled"],
-  ["a-pgtm", "Personal GTM", "content", "waiting", "Portfolio draft: schema as a feature", "2026-12-21T10:20:00+05:30", "needs his take on tone"],
-  ["a-li", "LinkedIn drafts", "content", "working", "Turn the sweep fix into a post", "2026-12-21T10:12:00+05:30", "draft 2 of 3"],
-  ["a-yt", "YouTube scripts", "content", "idle", "nothing queued", "2026-12-21T08:05:00+05:30", "last script 08:05"],
-  ["a-threads", "Threads crosspost", "content", "working", "Crosspost: manhole covers", "2026-12-21T10:30:00+05:30", "trimming to 500"],
-  ["a-board", "Board agent", "build", "working", "Generic write path, PR 1 open", "2026-12-21T10:31:00+05:30", "agents projection added"],
-  ["a-brrainy", "Brrainy-M", "build", "working", "Rule versioning, PR 18 open", "2026-12-21T10:04:00+05:30", "Governs line added"],
-  ["a-portfolio", "Portfolio agent", "build", "working", "Floor view geometry", "2026-12-21T10:47:00+05:30", "25 seats laid out"],
-  ["a-sync", "GTM sync agent", "build", "blocked", "Sync waits for a token for the private repo", "2026-12-21T09:40:00+05:30", "parked on a local branch"],
-  ["a-grafana", "Grafana watcher", "ops", "working", "No alerts in 6 hours", "2026-12-21T09:00:00+05:30", "last check 10:45"],
-  ["a-reconcile", "Repo reconcile", "ops", "working", "Merge main into instinct", "2026-12-21T10:15:00+05:30", "3 commits behind"],
-  ["a-calendar", "Calendar manager", "ops", "done", "Day plan sent at 08:30", "2026-12-21T08:30:00+05:30", "next run 08:30 tomorrow"],
-  ["a-mail", "Agent mail", "ops", "idle", "inbox quiet", "2026-12-21T08:12:00+05:30", "last message 08:12"],
-  ["a-i2i", "i2i", "ops", "blocked", "Waiting on the peer Instinct", "2026-12-21T09:58:00+05:30", "asked at 09:58"],
-  ["a-value", "Proactive value", "ops", "waiting", "Weekly review draft needs his read", "2026-12-21T09:20:00+05:30", "sent for review"],
-  ["a-watchdog", "Run ledger watchdog", "ops", "working", "Two lanes due, one not reported", "2026-12-21T10:30:00+05:30", "ledger read"],
-  ["a-events", "Events watch", "ops", "working", "VGGS and India AI Fest re-checked", "2026-12-21T11:05:00+05:30", "no deadline inside 14 days"],
-  ["a-findings", "Findings triage", "ops", "idle", "register clear", "2026-12-21T07:40:00+05:30", "nothing open"],
-];
+// The fleet, from one source: data/fleet.json, the same file the floor falls back to and
+// the same one scripts/gtm/agents-sync.mjs pushes. Seeding a mockup instead would put names
+// on the floor that never did a day of work, and the first sync would leave them there.
+const FLEET_FILE = path.join(ROOT, "data", "fleet.json");
+let AGENTS;
+try {
+  const snap = JSON.parse(readFileSync(FLEET_FILE, "utf8"));
+  if (!Array.isArray(snap.agents) || snap.agents.length === 0) throw new Error("no agents array");
+  AGENTS = snap.agents.map((a) => [
+    a.id,
+    a.name,
+    a.zone,
+    a.state,
+    a.task ?? null,
+    a.since ?? null,
+    a.last_event ?? null,
+  ]);
+} catch (e) {
+  stop(`Cannot seed the fleet from ${FLEET_FILE}: ${e.message}`);
+}
+step("Fleet", `${AGENTS.length} agents read from data/fleet.json`);
 
 let written = 0;
 for (const [id, name, zone, state, task, since, lastEvent] of AGENTS) {

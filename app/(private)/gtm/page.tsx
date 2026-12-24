@@ -36,7 +36,8 @@ const ZONES: { id: FloorAgent["zone"]; label: string }[] = [
 
 // Geometry. Four zones across the width, each a stack of desks on a skewed floor plate.
 // Figures sit ~2x the mockup size and every one carries its name underneath, so the room
-// reads without a legend lookup. 25 agents is the design case, not the exception.
+// reads without a legend lookup. The fleet is 28 now, so the rooms carry more than the
+// 25 the layout was drawn for.
 const W = 1440;
 const H = 700;
 // The drawing occupies y 140-684; cropping to it fills the frame instead of leaving a

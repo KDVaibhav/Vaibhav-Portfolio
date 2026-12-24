@@ -30,8 +30,8 @@ pnpm setup:db
 
 It reads `.env.local` itself, so nothing has to be exported into your shell first: a real
 environment variable wins over `.env.local`, which wins over `.env`, the same order Next.js
-uses. It applies `db/migrations/0001_events.sql`, seeds the 25 agents in their four zones
-through `entity_apply` - the same write path the app uses - and prints what it did. Running
+uses. It applies `db/migrations/0001_events.sql`, seeds the fleet from `data/fleet.json` in its four
+zones through `entity_apply` - the same write path the app uses - and prints what it did. Running
 it twice changes nothing: the migration is idempotent and the seed writes by id, so a
 second run finds every agent already there. It refuses a `DATABASE_URL` that is missing,
 malformed, or not a Neon endpoint, and it never prints the connection string.
