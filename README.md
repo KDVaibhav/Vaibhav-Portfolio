@@ -152,29 +152,20 @@ own events; it reports and never corrects. `entity_revert` is the generic name;
 
 ### Where the agent map gets its data
 
-`/gtm` is the agent map: 28 figures in four rooms, one per live agent, with state, the task
-in hand and what moved in the last hour. It reads one table and one file, in that order.
+`/gtm` is the agent map: 28 figures in four rooms, one per agent, with its state and the task
+in hand. It has one source: `data/fleet.json` in this repo, read by `lib/gtm/fleet.ts` and
+drawn by `app/(private)/gtm/page.tsx`. There is no second path and no database fallback: a
+snapshot sitting beside a live table is two truths waiting to disagree, and the file is the
+one that needs no hosted database and no secret.
 
-1. **The database.** `agents` is a projection like every other type: one row per agent,
-   written through `POST /api/board/events` as `entity: "agent"`. The page calls
-   `getFloor()` (`lib/gtm/floor.ts`), which reads it. This is the live path.
-2. **The snapshot.** `data/fleet.json`, loaded by `lib/gtm/fleet.ts`. The page uses it only
-   when the database has no agents, which is the state before setup is finished. It says so
-   on the page rather than showing an empty floor while the fleet is working.
+The file carries `generated_at`, `source`, and one row per agent (`id`, `name`, `zone`,
+`state`, `task`, `lane`, `since`, `last_event`). `fleet.ts` drops any row whose `zone` or
+`state` falls outside the two enums the page draws, and any row without an id or a name, so
+a bad row costs that row and not the page. The counts row is computed from the rows it kept,
+so it always adds up to the figures standing on the floor.
 
-To refresh, or to switch the page from the snapshot to the live table:
-
-```bash
-BOARD_URL=https://<your-domain> BOARD_TOKEN=<from the vault> pnpm agents:sync
-```
-
-`scripts/gtm/agents-sync.mjs` reads `data/fleet.json`, checks every zone and state against
-the same two enums the database enforces, and writes one agent entity per row through the
-board endpoint. It is a dry run unless you pass `--write`. It needs no database access of
-its own, so any agent holding `BOARD_URL` and `BOARD_TOKEN` can run it.
-
-Refreshing the snapshot itself is a separate step: whoever can see the live task list writes
-`data/fleet.json` (same shape, `generated_at` updated) and runs the sync.
+Refreshing it is an edit to that file: same shape, new `generated_at`, committed on the
+`instinct` branch. Nothing else reads it, and nothing writes it at runtime.
 
 ### Adding an entity type
 

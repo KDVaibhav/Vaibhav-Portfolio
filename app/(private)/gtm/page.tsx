@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/require-user";
-import { getFloor } from "@/lib/gtm/floor";
-import type { Floor, FloorAgent } from "@/lib/gtm/floor";
-import { getFleetSnapshot } from "@/lib/gtm/fleet";
-import { hasDb, safeError } from "@/lib/db";
+import { getFleet } from "@/lib/gtm/fleet";
+import type { AgentState, FleetAgent } from "@/lib/gtm/fleet";
 import { fmtIst } from "@/lib/gtm/format";
 
 // The floor: the fleet at this moment. Server-rendered, no client fetching, read-only.
@@ -11,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = { title: "The floor", robots: { index: false, follow: false } };
 
-const STATE_COLOR: Record<FloorAgent["state"], string> = {
+const STATE_COLOR: Record<AgentState, string> = {
   working: "#8b5cf6",
   waiting: "#f59e0b",
   blocked: "#f43f5e",
@@ -19,7 +17,7 @@ const STATE_COLOR: Record<FloorAgent["state"], string> = {
   done: "#10b981",
 };
 
-const STATE_LABEL: Record<FloorAgent["state"], string> = {
+const STATE_LABEL: Record<AgentState, string> = {
   working: "working",
   waiting: "waiting on you",
   blocked: "blocked",
@@ -27,7 +25,7 @@ const STATE_LABEL: Record<FloorAgent["state"], string> = {
   done: "done",
 };
 
-const ZONES: { id: FloorAgent["zone"]; label: string }[] = [
+const ZONES: { id: FleetAgent["zone"]; label: string }[] = [
   { id: "research", label: "RESEARCH" },
   { id: "content", label: "CONTENT" },
   { id: "build", label: "BUILD" },
@@ -126,31 +124,17 @@ function Figure({ agent, x, y }: { agent: FloorAgent; x: number; y: number }) {
 export default async function FloorPage() {
   await requireUser();
 
-  let floor: Floor | null = null;
-  let error = "";
-  if (hasDb()) {
-    try {
-      floor = await getFloor();
-    } catch (e) {
-      error = safeError(e);
-    }
-    if (error) {
-      return <p className="rounded-lg border border-rose-300/40 bg-rose-300/5 p-3 text-sm text-rose-300">{error}</p>;
-    }
+  const fleet = getFleet();
+  if (!fleet) {
+    return (
+      <p className="text-sm text-white-200">
+        No fleet to draw. data/fleet.json is the only source for this page, so write it and the map appears.
+      </p>
+    );
   }
 
-  // The agents table is the live source. Until it has rows (setup not finished, or nothing
-  // has synced yet) the committed snapshot is what the floor draws, and the page says so
-  // rather than showing an empty room while the fleet is working.
-  const live = floor !== null && floor.agents.length > 0;
-  const snapshot = live ? null : getFleetSnapshot();
-  const shown: Floor | null = live ? floor : snapshot;
-  if (!shown) return <p className="text-sm text-white-200">Nothing to show.</p>;
-  const isLive = live;
-  const snapshotStamp = snapshot ? fmtIst(snapshot.generated_at) : "unknown";
-
-  const byZone = ZONES.map((z) => ({ ...z, agents: shown.agents.filter((a) => a.zone === z.id) }));
-  const total = shown.agents.length;
+  const byZone = ZONES.map((z) => ({ ...z, agents: fleet.agents.filter((a) => a.zone === z.id) }));
+  const total = fleet.agents.length;
 
   return (
     <div className="space-y-4">
@@ -158,20 +142,11 @@ export default async function FloorPage() {
         <div>
           <h1 className="text-2xl font-semibold text-white">The floor</h1>
           <p className="mt-1 text-sm text-white-200">
-            {total} agents, four rooms, {isLive ? "right now" : "as last recorded"} ·{" "}
-            {shown.moves.length > 0
-              ? shown.moves
-                  .slice(0, 2)
-                  .map((m) => `${m.actor} ${m.what} (${fmtIst(m.at)})`)
-                  .join(" · ")
-              : isLive
-                ? "nothing picked up in the last hour"
-                : `snapshot taken ${snapshotStamp}`}
+            {total} agents, four rooms · snapshot taken {fmtIst(fleet.generated_at)}
           </p>
           <p className="mt-1 text-xs text-white-200/60">
-            {isLive
-              ? "Live from the board database."
-              : "Not live yet: this is the committed snapshot in data/fleet.json, because the board database has no agents in it. Finish the setup, then run pnpm agents:sync to make this live."}
+            One source: data/fleet.json in this repo. A snapshot, not a live feed, so each figure shows what
+            that agent was doing when the file was written.
           </p>
         </div>
         <Link href="/gtm/board" className="text-xs text-white-200 transition-colors hover:text-white">
@@ -180,9 +155,9 @@ export default async function FloorPage() {
       </header>
 
       <div className="flex flex-wrap gap-x-8 gap-y-2 border-y border-white-300/30 py-3">
-        {(["working", "waiting", "blocked", "done", "idle"] as FloorAgent["state"][]).map((s) => (
+        {(["working", "waiting", "blocked", "done", "idle"] as AgentState[]).map((s) => (
           <div key={s} className="text-[11px] text-white-200">
-            <span className="block text-2xl font-semibold text-white">{shown.counts[s]}</span>
+            <span className="block text-2xl font-semibold text-white">{fleet.counts[s]}</span>
             {STATE_LABEL[s]}
           </div>
         ))}
@@ -190,7 +165,7 @@ export default async function FloorPage() {
           <span className="block text-2xl font-semibold text-white">{total}</span>agents
         </div>
         <div className="ml-auto flex items-center gap-4 text-[11px] text-white-200">
-          {(["working", "waiting", "blocked", "idle"] as FloorAgent["state"][]).map((s) => (
+          {(["working", "waiting", "blocked", "idle"] as AgentState[]).map((s) => (
             <span key={s} className="flex items-center gap-2">
               <span className="inline-block h-2 w-2 rounded-full" style={{ background: STATE_COLOR[s] }} />
               {STATE_LABEL[s]}
@@ -222,28 +197,10 @@ export default async function FloorPage() {
         ))}
       </svg>
 
-      <section className="rounded-xl border border-white-300/30">
-        <h2 className="border-b border-white-300/30 px-4 py-2 text-[10px] uppercase tracking-wider text-white-200/60">
-          {shown.moves.length === 0 ? "Nothing moved in the last hour · the last three moves" : "Picked up or finished in the last hour"}
-        </h2>
-        {shown.moves.length === 0 && shown.recent.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-white-200">
-            {isLive
-              ? "Nothing has moved yet."
-              : "The snapshot carries state, not history: once the database is connected, every change of task lands here as an event."}
-          </p>
-        ) : (
-          <ul className="divide-y divide-white-300/20">
-            {(shown.moves.length === 0 ? shown.recent : shown.moves).map((m, i) => (
-              <li key={i} className="flex flex-wrap items-baseline gap-3 px-4 py-2 text-sm">
-                <span className="text-white-200">{fmtIst(m.at)}</span>
-                <span className="text-white">{m.actor}</span>
-                <span className="text-white-200">{m.what}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <p className="text-xs text-white-200/60">
+        {fleet.source ? `${fleet.source}. ` : ""}Hover a figure for its task. Refreshing this page is an edit to
+        data/fleet.json, and nothing else reads it.
+      </p>
     </div>
   );
 }

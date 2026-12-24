@@ -1,78 +1,95 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Floor, FloorAgent } from "./floor";
 
-// The snapshot the floor falls back to when the board database has nothing to show yet.
+// The agent map's only store: data/fleet.json, in this repo.
 //
-// Why this exists: the agents table is the live source, but it is only populated once the
-// owner has finished the database setup and something has written to it. Until then the
-// page would say "nothing to show" while the fleet is plainly working, so the same page
-// renders this file instead and says so. scripts/gtm/agents-sync.mjs pushes the same file
-// into the database through the board's own endpoint, after which the database wins and
-// this file stops being read.
+// There is deliberately no second source. The map used to have a database path and a file
+// path, which is two truths waiting to disagree; the file wins because it needs no hosted
+// database and no secret, and it is reviewable in a diff like everything else here.
+//
+// Refreshing it is an edit to that file: same shape, new generated_at.
 
-const ZONES: FloorAgent["zone"][] = ["research", "content", "build", "ops"];
-const STATES: FloorAgent["state"][] = ["working", "waiting", "blocked", "idle", "done"];
+export const ZONES = ["research", "content", "build", "ops"] as const;
+export const STATES = ["working", "waiting", "blocked", "idle", "done"] as const;
 
-type SnapshotAgent = {
+export type Zone = (typeof ZONES)[number];
+export type AgentState = (typeof STATES)[number];
+
+export type FleetAgent = {
   id: string;
   name: string;
-  zone: string;
-  state: string;
-  task?: string | null;
-  lane?: string | null;
-  since?: string | null;
-  last_event?: string | null;
+  zone: Zone;
+  state: AgentState;
+  task: string | null;
+  lane: string | null;
+  since: string | null;
+  last_event: string | null;
 };
 
-type Snapshot = {
+export type Fleet = {
   generated_at: string;
   source: string;
-  agents: SnapshotAgent[];
+  agents: FleetAgent[];
+  counts: Record<AgentState, number>;
 };
 
-function readSnapshot(): Snapshot | null {
+type SnapshotAgent = {
+  id?: unknown;
+  name?: unknown;
+  zone?: unknown;
+  state?: unknown;
+  task?: unknown;
+  lane?: unknown;
+  since?: unknown;
+  last_event?: unknown;
+};
+
+function str(v: unknown): string | null {
+  return typeof v === "string" && v.length > 0 ? v : null;
+}
+
+// A malformed zone or state is dropped rather than drawn in the wrong room or in a colour
+// the legend does not have, and a row without an id or a name cannot be labelled at all.
+export function getFleet(): Fleet | null {
+  let parsed: { generated_at?: unknown; source?: unknown; agents?: unknown };
   try {
-    const path = join(process.cwd(), "data", "fleet.json");
-    const parsed = JSON.parse(readFileSync(path, "utf8")) as Snapshot;
-    if (!Array.isArray(parsed.agents)) return null;
-    return parsed;
+    parsed = JSON.parse(readFileSync(join(process.cwd(), "data", "fleet.json"), "utf8"));
   } catch {
     return null;
   }
-}
+  if (!Array.isArray(parsed.agents)) return null;
 
-export type FleetSnapshot = Floor & { generated_at: string; source: string };
-
-// The same shape the database path returns, so the page does not branch on anything but
-// where the numbers came from. A malformed zone or state is dropped rather than drawn in
-// the wrong room or with a colour the page has no legend for.
-export function getFleetSnapshot(): FleetSnapshot | null {
-  const snap = readSnapshot();
-  if (!snap) return null;
-  const agents: FloorAgent[] = [];
-  for (const a of snap.agents) {
-    if (!ZONES.includes(a.zone as FloorAgent["zone"])) continue;
-    if (!STATES.includes(a.state as FloorAgent["state"])) continue;
+  const agents: FleetAgent[] = [];
+  const seen = new Set<string>();
+  for (const raw of parsed.agents as SnapshotAgent[]) {
+    const id = str(raw.id);
+    const name = str(raw.name);
+    const zone = str(raw.zone);
+    const state = str(raw.state);
+    if (!id || !name || seen.has(id)) continue;
+    if (!ZONES.includes(zone as Zone)) continue;
+    if (!STATES.includes(state as AgentState)) continue;
+    seen.add(id);
     agents.push({
-      id: String(a.id),
-      name: String(a.name),
-      zone: a.zone as FloorAgent["zone"],
-      state: a.state as FloorAgent["state"],
-      task: a.task ?? null,
-      since: a.since ?? null,
-      last_event: a.last_event ?? null,
+      id,
+      name,
+      zone: zone as Zone,
+      state: state as AgentState,
+      task: str(raw.task),
+      lane: str(raw.lane),
+      since: str(raw.since),
+      last_event: str(raw.last_event),
     });
   }
   if (agents.length === 0) return null;
-  const counts: Floor["counts"] = { working: 0, waiting: 0, blocked: 0, idle: 0, done: 0 };
+
+  const counts: Record<AgentState, number> = { working: 0, waiting: 0, blocked: 0, idle: 0, done: 0 };
   for (const a of agents) counts[a.state]++;
+
   return {
+    generated_at: str(parsed.generated_at) ?? "unknown",
+    source: str(parsed.source) ?? "",
     agents,
     counts,
-    moves: [],
-    recent: [],
-    generated_at: snap.generated_at,
-    source: snap.source,
   };
 }

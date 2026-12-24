@@ -4,10 +4,13 @@
  *
  *   pnpm setup:db
  *
- * Reads DATABASE_URL, refuses anything that is not a Neon endpoint, applies
- * db/migrations/0001_events.sql, and seeds the fleet through entity_apply - the same
- * write path the app uses - so the floor has something to show on a fresh database.
- * Safe to run twice: the migration is idempotent and seeding writes by id, not by insert.
+ * Reads DATABASE_URL, refuses anything that is not a Neon endpoint, and applies
+ * db/migrations/0001_events.sql.
+ *
+ * It seeds nothing. The agent map is not in this database: it is data/fleet.json in the
+ * repo, and /gtm draws that file. What this database holds is the board - tasks, runs,
+ * content items, approvals, people, metrics and their events.
+ * Safe to run twice: the migration is idempotent.
  *
  * Nothing here prints the connection string. Only the host is ever named.
  *
@@ -83,7 +86,6 @@ function loadEnvFiles() {
 
 const envSource = loadEnvFiles();
 const SCOPE = "personal";
-const ACTOR = "setup";
 
 function stop(message) {
   process.stderr.write(`\n${message}\n\n`);
@@ -363,69 +365,14 @@ for (const statement of statements) {
 }
 step("Migration", `${MIGRATION} - ${applied} statements`);
 
-/* ------------------------------------------------------------------ the fleet */
-
-// The fleet, from one source: data/fleet.json, the same file the floor falls back to and
-// the same one scripts/gtm/agents-sync.mjs pushes. Seeding a mockup instead would put names
-// on the floor that never did a day of work, and the first sync would leave them there.
-const FLEET_FILE = path.join(ROOT, "data", "fleet.json");
-let AGENTS;
-try {
-  const snap = JSON.parse(readFileSync(FLEET_FILE, "utf8"));
-  if (!Array.isArray(snap.agents) || snap.agents.length === 0) throw new Error("no agents array");
-  AGENTS = snap.agents.map((a) => [
-    a.id,
-    a.name,
-    a.zone,
-    a.state,
-    a.task ?? null,
-    a.since ?? null,
-    a.last_event ?? null,
-  ]);
-} catch (e) {
-  stop(`Cannot seed the fleet from ${FLEET_FILE}: ${e.message}`);
-}
-step("Fleet", `${AGENTS.length} agents read from data/fleet.json`);
-
-let written = 0;
-for (const [id, name, zone, state, task, since, lastEvent] of AGENTS) {
-  const payload = JSON.stringify({ name, zone, state, task, since, last_event: lastEvent });
-  try {
-    await query(
-      "select seq, changed from entity_apply('agent', $1, $2, $3, $4::jsonb, 'updated', null, null::bigint, null::integer)",
-      [SCOPE, id, ACTOR, payload],
-    );
-    written += 1;
-  } catch (e) {
-    stop(`Seeding ${id} failed.\n${scrub(e)}`);
-  }
-}
-step("Seeded", `${written} agents through entity_apply`);
-
 /* ------------------------------------------------------------------ what is there now */
 
 const [counts] = await query(
   `select
-     (select count(*) from agents where scope = $1)::int as agents,
-     (select count(distinct zone) from agents where scope = $1)::int as zones,
      (select count(*) from tasks where scope = $1)::int as tasks,
      (select count(*) from events where scope = $1)::int as events`,
   [SCOPE],
 );
 
-const zones = await query(
-  "select zone, count(*)::int as n from agents where scope = $1 group by zone order by zone",
-  [SCOPE],
-);
-
-step("Rows", `agents ${counts.agents} in ${counts.zones} zones - ${zones.map((z) => `${z.zone} ${z.n}`).join(", ")}`);
-step("", `tasks ${counts.tasks} - events ${counts.events}`);
-
-if (counts.agents !== AGENTS.length) {
-  stop(
-    `Expected ${AGENTS.length} agents and found ${counts.agents}.\n` +
-      "If this database already held agents under other ids, they are still there. Nothing was deleted.",
-  );
-}
-
-step("Done", "Sign in, then open /gtm - the floor reads this database.");
+step("Rows", `tasks ${counts.tasks} - events ${counts.events}`);
+step("Done", "Sign in, then open /gtm/board. /gtm draws data/fleet.json, not this database.");
