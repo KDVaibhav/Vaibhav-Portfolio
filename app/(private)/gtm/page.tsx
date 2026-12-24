@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/require-user";
 import { getFloor } from "@/lib/gtm/floor";
-import type { FloorAgent } from "@/lib/gtm/floor";
+import type { Floor, FloorAgent } from "@/lib/gtm/floor";
+import { getFleetSnapshot } from "@/lib/gtm/fleet";
 import { hasDb, safeError } from "@/lib/db";
 import { fmtIst } from "@/lib/gtm/format";
 
@@ -124,24 +125,31 @@ function Figure({ agent, x, y }: { agent: FloorAgent; x: number; y: number }) {
 export default async function FloorPage() {
   await requireUser();
 
-  if (!hasDb()) {
-    return <p className="text-sm text-white-200">No database is connected yet, so there is no floor to show.</p>;
-  }
-
-  let floor = null;
+  let floor: Floor | null = null;
   let error = "";
-  try {
-    floor = await getFloor();
-  } catch (e) {
-    error = safeError(e);
+  if (hasDb()) {
+    try {
+      floor = await getFloor();
+    } catch (e) {
+      error = safeError(e);
+    }
+    if (error) {
+      return <p className="rounded-lg border border-rose-300/40 bg-rose-300/5 p-3 text-sm text-rose-300">{error}</p>;
+    }
   }
-  if (error) {
-    return <p className="rounded-lg border border-rose-300/40 bg-rose-300/5 p-3 text-sm text-rose-300">{error}</p>;
-  }
-  if (!floor) return <p className="text-sm text-white-200">Nothing to show.</p>;
 
-  const byZone = ZONES.map((z) => ({ ...z, agents: floor.agents.filter((a) => a.zone === z.id) }));
-  const total = floor.agents.length;
+  // The agents table is the live source. Until it has rows (setup not finished, or nothing
+  // has synced yet) the committed snapshot is what the floor draws, and the page says so
+  // rather than showing an empty room while the fleet is working.
+  const live = floor !== null && floor.agents.length > 0;
+  const snapshot = live ? null : getFleetSnapshot();
+  const shown: Floor | null = live ? floor : snapshot;
+  if (!shown) return <p className="text-sm text-white-200">Nothing to show.</p>;
+  const isLive = live;
+  const snapshotStamp = snapshot ? fmtIst(snapshot.generated_at) : "unknown";
+
+  const byZone = ZONES.map((z) => ({ ...z, agents: shown.agents.filter((a) => a.zone === z.id) }));
+  const total = shown.agents.length;
 
   return (
     <div className="space-y-4">
@@ -149,13 +157,20 @@ export default async function FloorPage() {
         <div>
           <h1 className="text-2xl font-semibold text-white">The floor</h1>
           <p className="mt-1 text-sm text-white-200">
-            {total} agents, four rooms, right now ·{" "}
-            {floor.moves.length > 0
-              ? floor.moves
+            {total} agents, four rooms, {isLive ? "right now" : "as last recorded"} ·{" "}
+            {shown.moves.length > 0
+              ? shown.moves
                   .slice(0, 2)
                   .map((m) => `${m.actor} ${m.what} (${fmtIst(m.at)})`)
                   .join(" · ")
-              : "nothing picked up in the last hour"}
+              : isLive
+                ? "nothing picked up in the last hour"
+                : `snapshot taken ${snapshotStamp}`}
+          </p>
+          <p className="mt-1 text-xs text-white-200/60">
+            {isLive
+              ? "Live from the board database."
+              : "Not live yet: this is the committed snapshot in data/fleet.json, because the board database has no agents in it. Finish the setup, then run pnpm agents:sync to make this live."}
           </p>
         </div>
         <Link href="/gtm/board" className="text-xs text-white-200 transition-colors hover:text-white">
@@ -166,7 +181,7 @@ export default async function FloorPage() {
       <div className="flex flex-wrap gap-x-8 gap-y-2 border-y border-white-300/30 py-3">
         {(["working", "waiting", "blocked", "done", "idle"] as FloorAgent["state"][]).map((s) => (
           <div key={s} className="text-[11px] text-white-200">
-            <span className="block text-2xl font-semibold text-white">{floor.counts[s]}</span>
+            <span className="block text-2xl font-semibold text-white">{shown.counts[s]}</span>
             {STATE_LABEL[s]}
           </div>
         ))}
@@ -208,13 +223,17 @@ export default async function FloorPage() {
 
       <section className="rounded-xl border border-white-300/30">
         <h2 className="border-b border-white-300/30 px-4 py-2 text-[10px] uppercase tracking-wider text-white-200/60">
-          {floor.moves.length === 0 ? "Nothing moved in the last hour · the last three moves" : "Picked up or finished in the last hour"}
+          {shown.moves.length === 0 ? "Nothing moved in the last hour · the last three moves" : "Picked up or finished in the last hour"}
         </h2>
-        {floor.moves.length === 0 && floor.recent.length === 0 ? (
-          <p className="px-4 py-3 text-sm text-white-200">Nothing has moved yet.</p>
+        {shown.moves.length === 0 && shown.recent.length === 0 ? (
+          <p className="px-4 py-3 text-sm text-white-200">
+            {isLive
+              ? "Nothing has moved yet."
+              : "The snapshot carries state, not history: once the database is connected, every change of task lands here as an event."}
+          </p>
         ) : (
           <ul className="divide-y divide-white-300/20">
-            {(floor.moves.length === 0 ? floor.recent : floor.moves).map((m, i) => (
+            {(shown.moves.length === 0 ? shown.recent : shown.moves).map((m, i) => (
               <li key={i} className="flex flex-wrap items-baseline gap-3 px-4 py-2 text-sm">
                 <span className="text-white-200">{fmtIst(m.at)}</span>
                 <span className="text-white">{m.actor}</span>

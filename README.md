@@ -150,6 +150,32 @@ new event, never a delete, so the bad update stays in the history next to the co
 own events; it reports and never corrects. `entity_revert` is the generic name;
 `task_revert` is the same thing for tasks.
 
+### Where the agent map gets its data
+
+`/gtm` is the agent map: 28 figures in four rooms, one per live agent, with state, the task
+in hand and what moved in the last hour. It reads one table and one file, in that order.
+
+1. **The database.** `agents` is a projection like every other type: one row per agent,
+   written through `POST /api/board/events` as `entity: "agent"`. The page calls
+   `getFloor()` (`lib/gtm/floor.ts`), which reads it. This is the live path.
+2. **The snapshot.** `data/fleet.json`, loaded by `lib/gtm/fleet.ts`. The page uses it only
+   when the database has no agents, which is the state before setup is finished. It says so
+   on the page rather than showing an empty floor while the fleet is working.
+
+To refresh, or to switch the page from the snapshot to the live table:
+
+```bash
+BOARD_URL=https://<your-domain> BOARD_TOKEN=<from the vault> pnpm agents:sync
+```
+
+`scripts/gtm/agents-sync.mjs` reads `data/fleet.json`, checks every zone and state against
+the same two enums the database enforces, and writes one agent entity per row through the
+board endpoint. It is a dry run unless you pass `--write`. It needs no database access of
+its own, so any agent holding `BOARD_URL` and `BOARD_TOKEN` can run it.
+
+Refreshing the snapshot itself is a separate step: whoever can see the live task list writes
+`data/fleet.json` (same shape, `generated_at` updated) and runs the sync.
+
 ### Adding an entity type
 
 Three things, none of them in the write path:

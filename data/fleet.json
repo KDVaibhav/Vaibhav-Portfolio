@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-12-24T17:38:00+05:30",
+  "source": "tools tasks list, read by the main agent at 17:38 IST on 24 Dec 2026",
+  "note": "The fleet as it stood when this snapshot was taken. The floor prefers the board database when it is connected; this file is what the page falls back to, and what scripts/gtm/agents-sync.mjs pushes into the database once BOARD_URL and BOARD_TOKEN exist.",
+  "agents": [
+    {
+      "id": "motion-piece",
+      "name": "Motion piece",
+      "zone": "content",
+      "state": "working",
+      "task": "the reel: v11 delivered, settled point fixed",
+      "lane": "content-reel",
+      "since": "2026-12-24T16:13:00+05:30",
+      "last_event": "v11 handed back at 16:13 IST"
+    },
+    {
+      "id": "agent-pool-integrator",
+      "name": "Week zero",
+      "zone": "build",
+      "state": "working",
+      "task": "agent pool plan in brrainy-gtm; waiting on main for one dispatch-422 input",
+      "lane": "agent-pool",
+      "since": "2026-12-24T00:00:00+05:30",
+      "last_event": "pool plan in progress"
+    },
+    {
+      "id": "grafana-error-watcher",
+      "name": "Grafana watcher",
+      "zone": "ops",
+      "state": "working",
+      "task": "hourly sweep; dispatch stalled 953, lifecycle drip failing a third hour",
+      "lane": "error-watch",
+      "since": "2026-12-24T17:02:00+05:30",
+      "last_event": "swept 17:02 IST, 22 queries 200"
+    },
+    {
+      "id": "india-market-close",
+      "name": "India close",
+      "zone": "research",
+      "state": "working",
+      "task": "Nifty 25,280.40 -0.96%, last session before Christmas",
+      "lane": "india-close-note",
+      "since": "2026-12-24T16:15:00+05:30",
+      "last_event": "note sent 16:15 IST"
+    },
+    {
+      "id": "ig-viral-radar",
+      "name": "IG viral radar",
+      "zone": "research",
+      "state": "working",
+      "task": "four scans a day, read-only on the spare account",
+      "lane": "ig-viral-radar",
+      "since": "2026-12-24T15:30:00+05:30",
+      "last_event": "15:30 scan, next 20:30"
+    },
+    {
+      "id": "personal-gtm",
+      "name": "Personal GTM runs",
+      "zone": "research",
+      "state": "working",
+      "task": "five morning briefs plus the market notes and the events watch",
+      "lane": "personal-gtm",
+      "since": "2026-12-24T11:10:00+05:30",
+      "last_event": "events watch 11:10 IST"
+    },
+    {
+      "id": "daily-repo-reconcile",
+      "name": "Repo reconcile",
+      "zone": "ops",
+      "state": "working",
+      "task": "PRs, stale branches, open PRs for branches without one",
+      "lane": "daily-repo-reconcile",
+      "since": "2026-12-24T12:27:00+05:30",
+      "last_event": "ran 12:27 IST"
+    },
+    {
+      "id": "standing-lane-runner-1",
+      "name": "Lane runner 1",
+      "zone": "ops",
+      "state": "working",
+      "task": "standing lanes that need a runner rather than a schedule",
+      "lane": "standing-lanes",
+      "since": "2026-12-24T12:28:00+05:30",
+      "last_event": "ran 12:28 IST"
+    },
+    {
+      "id": "run-ledger-watchdog",
+      "name": "Ledger watchdog",
+      "zone": "ops",
+      "state": "working",
+      "task": "daily 10:30 health check across both GTM repos",
+      "lane": "run-ledger-watchdog",
+      "since": "2026-12-24T11:12:00+05:30",
+      "last_event": "ran 11:12 IST"
+    },
+    {
+      "id": "brrainy-content-ideas",
+      "name": "Brrainy ideas",
+      "zone": "content",
+      "state": "working",
+      "task": "daily content ideas for the company stream",
+      "lane": "brrainy-content",
+      "since": "2026-12-24T09:01:00+05:30",
+      "last_event": "ran 09:01 IST"
+    },
+    {
+      "id": "calendar-day-manager",
+      "name": "Calendar day",
+      "zone": "ops",
+      "state": "working",
+      "task": "the day's plan from his calendar, read-only",
+      "lane": "calendar-day-plan",
+      "since": "2026-12-24T08:55:00+05:30",
+      "last_event": "ran 08:55 IST"
+    },
+    {
+      "id": "standing-lane-runner-2",
+      "name": "Lane runner 2",
+      "zone": "ops",
+      "state": "working",
+      "task": "the second standing runner",
+      "lane": "standing-lanes",
+      "since": "2026-12-24T08:19:00+05:30",
+      "last_event": "ran 08:19 IST"
+    },
+    {
+      "id": "ap-05",
+      "name": "AP-5",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:29:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-11",
+      "name": "AP-11",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:30:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-12",
+      "name": "AP-12",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:30:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-13",
+      "name": "AP-13",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:31:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-19",
+      "name": "AP-19",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:32:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-20",
+      "name": "AP-20",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:32:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-25",
+      "name": "AP-25",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:33:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-28",
+      "name": "AP-28",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:34:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-31",
+      "name": "AP-31",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:34:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-32",
+      "name": "AP-32",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:35:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-34",
+      "name": "AP-34",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:36:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-35",
+      "name": "AP-35",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:37:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "ap-36",
+      "name": "AP-36",
+      "zone": "build",
+      "state": "done",
+      "task": "landed a PR on brrainy-gtm, waiting to expire",
+      "lane": "ap-packet",
+      "since": "2026-12-24T12:37:00+05:30",
+      "last_event": "PR landed"
+    },
+    {
+      "id": "i2i",
+      "name": "i2i",
+      "zone": "ops",
+      "state": "idle",
+      "task": "peer exchanges on trusted connections",
+      "lane": "i2i",
+      "since": null,
+      "last_event": null
+    },
+    {
+      "id": "agent-mail",
+      "name": "Agent mail",
+      "zone": "ops",
+      "state": "idle",
+      "task": "inbound and outbound agent mail",
+      "lane": "agent-mail",
+      "since": null,
+      "last_event": null
+    },
+    {
+      "id": "proactive",
+      "name": "Proactive",
+      "zone": "ops",
+      "state": "idle",
+      "task": "proactive work, parked until something arrives",
+      "lane": "proactive",
+      "since": null,
+      "last_event": null
+    }
+  ]
+}

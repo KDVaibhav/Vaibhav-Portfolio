@@ -10,7 +10,8 @@
     "prebuild": "node scripts/check-public-boundary.mjs",
     "check:boundary": "node scripts/check-public-boundary.mjs",
     "check:boundary:self": "node scripts/check-public-boundary.mjs --self-test",
-    "setup:db": "node scripts/setup-db.mjs"
+    "setup:db": "node scripts/setup-db.mjs",
+    "agents:sync": "node scripts/gtm/agents-sync.mjs"
   },
   "dependencies": {
     "@lottiefiles/react-lottie-player": "^3.6.0",
