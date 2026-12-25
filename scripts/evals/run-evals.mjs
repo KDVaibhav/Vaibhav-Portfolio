@@ -5,6 +5,8 @@
 //   node scripts/evals/run-evals.mjs --trend  print the last 10 logged runs
 //   node scripts/evals/run-evals.mjs --ci     run, do not append, exit 1 when anything fails beyond evals/baseline.json
 //   node scripts/evals/run-evals.mjs --write-baseline   record today's failures as the known baseline (owner only)
+// The rules check runs too: node scripts/ops/drift.mjs rules, which compares AGENTS.md with docs/me/rules.json, the
+// export of his private rules register. A pull request that leaves the rules file behind the register fails here.
 // Numbers come only from running the checks. Nothing is estimated.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -13,7 +15,7 @@ const arg = process.argv[2];
 if (arg === '--trend') {
   const rows = existsSync(LOG) ? readFileSync(LOG, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   if (!rows.length) { console.log('No runs logged yet.'); process.exit(0); }
-  for (const r of rows.slice(-10)) console.log(`${r.at}  ${r.commit}  drafts ${r.drafts.ready}/${r.drafts.total} ready | openers ${r.openers.pass}/${r.openers.total} pass | brief ${r.brief.pass}/${r.brief.total} sections pass (${r.brief.file}) | unit tests ${r.tests.pass}/${r.tests.total}${r.more ? ' | more ' + Object.entries(r.more).map(([k, g]) => `${k} ${g.pass}/${g.total}`).join(', ') : ''}${r.gates ? ' | gates ' + Object.entries(r.gates).filter(([k]) => k !== 'trends').map(([k, g]) => `${k} ${g.pass}/${g.total}`).join(', ') : ''}`);
+  for (const r of rows.slice(-10)) console.log(`${r.at}  ${r.commit}  drafts ${r.drafts.ready}/${r.drafts.total} ready | openers ${r.openers.pass}/${r.openers.total} pass | brief ${r.brief.pass}/${r.brief.total} sections pass (${r.brief.file}) | unit tests ${r.tests.pass}/${r.tests.total} | rules ${r.rules ? `${r.rules.pass}/${r.rules.total}` : '-'}${r.more ? ' | more ' + Object.entries(r.more).map(([k, g]) => `${k} ${g.pass}/${g.total}`).join(', ') : ''}${r.gates ? ' | gates ' + Object.entries(r.gates).filter(([k]) => k !== 'trends').map(([k, g]) => `${k} ${g.pass}/${g.total}`).join(', ') : ''}`);
   process.exit(0);
 }
 const sh = (cmd, args) => spawnSync(cmd, args, { encoding: 'utf8' });
@@ -30,10 +32,12 @@ let commit = 'unknown';
 try { commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch {}
 const gates = JSON.parse(sh('node', ['scripts/evals/check-all.mjs', '--json']).stdout);
 const more = JSON.parse(sh('node', ['scripts/evals/check-more.mjs', '--json']).stdout);
-const row = { gates, more, at: new Date().toISOString(), commit, drafts, openers: { total: o.total, pass: o.pass, legacy_skipped: o.legacy_skipped }, brief: { file: latest, total: b.total, pass: b.pass }, tests };
+const rules = JSON.parse(sh('node', ['scripts/ops/drift.mjs', 'rules', '--json']).stdout);
+const row = { gates, more, at: new Date().toISOString(), commit, drafts, openers: { total: o.total, pass: o.pass, legacy_skipped: o.legacy_skipped }, brief: { file: latest, total: b.total, pass: b.pass }, tests, rules: { total: rules.total, pass: rules.pass } };
 console.log(JSON.stringify(row));
+if (rules.problems.length) for (const p of rules.problems) console.log(`  RULES ${p.kind}: ${p.slug ? p.slug + ': ' : ''}${p.detail}`);
 // Failing counts per check. A check may fail no more than the baseline allows.
-const failing = { 'drafts-blocked': drafts.blocked, openers: o.total - o.pass, brief: b.total - b.pass, tests: tests.total - tests.pass };
+const failing = { 'drafts-blocked': drafts.blocked, openers: o.total - o.pass, brief: b.total - b.pass, tests: tests.total - tests.pass, rules: rules.total - rules.pass };
 for (const [k, g] of Object.entries(gates)) if (g && typeof g.total === 'number') failing[`gate:${k}`] = g.total - g.pass;
 for (const [k, g] of Object.entries(more)) if (g && typeof g.total === 'number') failing[`more:${k}`] = g.total - g.pass;
 const BASE = 'evals/baseline.json';
