@@ -1,0 +1,366 @@
+{
+  "_note": "Topic query packs for the personal trend engines. Design follows the 2026-10-14 brrainy-gtm recall audit: pain-only keyword sets miss the threads that matter, so each topic has (a) hn: Algolia search phrases, (b) scan: umbrella terms for the broad front-page lane, (c) reddit: subreddits + phrases for the thin lane, (d) arxiv: API search terms where relevant. Vocabulary is how makers and writers in each space actually talk, not how we would describe the topic. X lane: off, no key, no spend (his call 2026-10-14). YouTube: one-off test pending.",
+  "anchor": "tech-ai-startups",
+  "topics": {
+    "tech-ai-startups": {
+      "weight": "anchor, about 65% of output (his pick 1B, 2026-10-14)",
+      "hn": [
+        "ai agents",
+        "agent memory",
+        "context engineering",
+        "mcp server",
+        "llm evals",
+        "ai coding agent",
+        "indie hacker",
+        "show hn ai",
+        "startup distribution",
+        "founder sales"
+      ],
+      "scan": [
+        "ai",
+        "llm",
+        "agent",
+        "gpt",
+        "claude",
+        "openai",
+        "anthropic",
+        "startup",
+        "yc",
+        "launch",
+        "funding",
+        "open source"
+      ],
+      "reddit": {
+        "subreddits": [
+          "startups",
+          "artificial",
+          "LocalLLaMA",
+          "indiehackers",
+          "Entrepreneur"
+        ],
+        "queries": [
+          "ai agents",
+          "context engineering",
+          "ai memory",
+          "startup distribution"
+        ]
+      },
+      "arxiv": [
+        "large language model agents",
+        "retrieval augmented generation",
+        "agent memory"
+      ]
+    },
+    "geopolitics": {
+      "weight": "shares the 35% range; pillar (deep interest, his words 2026-10-14); daily brief since 2026-10-14",
+      "lenses": {
+        "great-power": [
+          "alliance",
+          "summit",
+          "sanctions",
+          "nato",
+          "brics",
+          "g7",
+          "g20",
+          "tariff",
+          "export control",
+          "diplomat"
+        ],
+        "military": [
+          "war",
+          "missile",
+          "drone strike",
+          "ceasefire",
+          "troops",
+          "nuclear",
+          "warship",
+          "offensive",
+          "front line"
+        ],
+        "chips-energy-supply": [
+          "semiconductor",
+          "chip",
+          "rare earth",
+          "asml",
+          "tsmc",
+          "oil",
+          "opec",
+          "lng",
+          "pipeline",
+          "supply chain",
+          "grid"
+        ],
+        "trade-currencies-debt": [
+          "trade deal",
+          "wto",
+          "currency",
+          "debt",
+          "default",
+          "central bank",
+          "rate cut",
+          "rate hike",
+          "bond",
+          "rupee",
+          "dollar",
+          "yuan"
+        ],
+        "tech-statecraft": [
+          "ai statecraft",
+          "chip ban",
+          "export license",
+          "data sovereignty",
+          "submarine cable",
+          "satellite",
+          "quantum",
+          "ai regulation",
+          "compute"
+        ]
+      },
+      "regions": [
+        "india",
+        "south asia",
+        "us-china",
+        "middle east",
+        "russia-ukraine",
+        "europe",
+        "indo-pacific",
+        "africa",
+        "global south"
+      ],
+      "hn": [
+        "geopolitics",
+        "sanctions",
+        "tariffs",
+        "india economy",
+        "china tech",
+        "energy security",
+        "rare earth",
+        "semiconductor export"
+      ],
+      "scan": [
+        "india",
+        "china",
+        "russia",
+        "ukraine",
+        "tariff",
+        "sanction",
+        "election",
+        "brics",
+        "oil",
+        "chip",
+        "semiconductor",
+        "nato",
+        "ceasefire",
+        "missile",
+        "rare earth"
+      ],
+      "reddit": {
+        "subreddits": [
+          "geopolitics",
+          "worldnews",
+          "IRstudies"
+        ],
+        "queries": [
+          "india foreign policy",
+          "sanctions",
+          "trade war",
+          "semiconductor export controls"
+        ]
+      },
+      "arxiv": []
+    },
+    "spirituality-philosophy": {
+      "weight": "shares the 35% range; pillar (deep interest, his words 2026-10-14)",
+      "hn": [
+        "stoicism",
+        "meditation",
+        "consciousness",
+        "vedanta",
+        "philosophy of mind",
+        "meaning"
+      ],
+      "scan": [
+        "meditation",
+        "stoic",
+        "buddh",
+        "consciousness",
+        "philosophy",
+        "meaning",
+        "mindful"
+      ],
+      "reddit": {
+        "subreddits": [
+          "philosophy",
+          "spirituality",
+          "Stoicism",
+          "Meditation",
+          "AdvaitaVedanta"
+        ],
+        "queries": [
+          "consciousness",
+          "stoicism practice",
+          "vedanta"
+        ]
+      },
+      "arxiv": []
+    },
+    "physics": {
+      "weight": "shares the 35% range; pillar",
+      "hn": [
+        "quantum computing",
+        "particle physics",
+        "astrophysics",
+        "relativity",
+        "fusion"
+      ],
+      "scan": [
+        "quantum",
+        "physics",
+        "fusion",
+        "particle",
+        "spacex",
+        "telescope",
+        "cern"
+      ],
+      "reddit": {
+        "subreddits": [
+          "Physics",
+          "space",
+          "quantum"
+        ],
+        "queries": [
+          "quantum computing",
+          "fusion progress"
+        ]
+      },
+      "arxiv": [
+        "quantum computing",
+        "high energy physics",
+        "astrophysics"
+      ]
+    },
+    "health": {
+      "weight": "shares the 35% range; pillar",
+      "hn": [
+        "longevity",
+        "sleep science",
+        "fasting",
+        "metabolic health",
+        "zone 2"
+      ],
+      "scan": [
+        "longevity",
+        "sleep",
+        "fasting",
+        "metabolic",
+        "vo2",
+        "supplement",
+        "ozempic"
+      ],
+      "reddit": {
+        "subreddits": [
+          "longevity",
+          "HubermanLab",
+          "nutrition",
+          "fitness30plus"
+        ],
+        "queries": [
+          "longevity protocol",
+          "sleep",
+          "fasting"
+        ]
+      },
+      "arxiv": []
+    },
+    "markets": {
+      "weight": "watched daily since 2026-10-14 (his ask): India share market + US market, causal focus",
+      "watchlist": [
+        ".NSEI",
+        ".SPX",
+        ".IXIC",
+        ".DJI",
+        "NVDA",
+        "AVGO",
+        "TSM",
+        "AMD",
+        "@CL.1",
+        "@GC.1"
+      ],
+      "causation_lanes": [
+        "ai capex and revenue",
+        "chip supply",
+        "central bank and rates",
+        "earnings",
+        "geopolitical shock",
+        "policy and regulation"
+      ],
+      "hn": [
+        "stock market",
+        "nvidia",
+        "interest rates",
+        "market correction",
+        "ai capex"
+      ],
+      "scan": [
+        "market",
+        "stocks",
+        "nasdaq",
+        "nifty",
+        "earnings",
+        "fed",
+        "inflation"
+      ],
+      "reddit": {
+        "subreddits": [
+          "IndianStreetBets",
+          "stocks",
+          "investing"
+        ],
+        "queries": [
+          "nifty",
+          "nvidia",
+          "market correction"
+        ]
+      },
+      "arxiv": [],
+      "_note": "No trading advice. Market notes connect moves to causes with sourced evidence and an honest confidence grade. Numbers come from market-snapshot.mjs or cited sources, never invented."
+    },
+    "india-internal": {
+      "weight": "daily 07:30 IST run (his steering 2026-10-14); research only, no party-politics drafts unless he asks",
+      "web": [
+        "india policy announcement",
+        "india economic news",
+        "union cabinet decision",
+        "rbi policy",
+        "india foreign policy",
+        "india federal state relations",
+        "parliament bill",
+        "india infrastructure push"
+      ]
+    },
+    "up-shikohabad": {
+      "weight": "daily 08:00 IST run (his steering 2026-10-14); personal interest, hometown area, keep location out of public drafts",
+      "web": [
+        "uttar pradesh news",
+        "up government scheme",
+        "up infrastructure project",
+        "agra news",
+        "shikohabad",
+        "firozabad news",
+        "up expressway",
+        "up industrial investment"
+      ]
+    },
+    "content-trends": {
+      "weight": "daily 10:00 IST run (his steering 2026-10-14); public web research only, never his social accounts",
+      "web": [
+        "linkedin trending post formats",
+        "instagram reels trends tech",
+        "x twitter trending tech ai",
+        "creator economy trends",
+        "viral tech explainers",
+        "india linkedin creators trends"
+      ]
+    }
+  }
+}

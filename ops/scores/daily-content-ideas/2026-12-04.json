@@ -1,0 +1,15 @@
+{
+  "lane": "daily-content-ideas",
+  "date": "2026-12-04",
+  "target": "2 to 3 distinct ideas (same slug across channels counts once) dated today under content/ (owner decision 2026-11-13, 2 to 3 ideas a day)",
+  "metrics": {
+    "ideas_today": {
+      "value": 3,
+      "min": 2,
+      "max": 3,
+      "pass": true
+    }
+  },
+  "pass": true,
+  "judge": null
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Blocks a push while the evals fail beyond evals/baseline.json, or the lane graph is stale. Install: node scripts/ops/install-hooks.mjs
+echo "pre-push: evals and lane graph"
+node scripts/evals/run-evals.mjs --ci
+[ $? -eq 0 ] || { echo "pre-push: evals failed, push blocked. Fix them. Adding a known failure needs the owner."; exit 1; }
+node scripts/ops/graph.mjs check || { echo "pre-push: run node scripts/ops/graph.mjs build and commit ops/lane-graph.json"; exit 1; }

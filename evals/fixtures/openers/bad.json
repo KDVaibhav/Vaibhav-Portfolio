@@ -1,0 +1,8 @@
+[
+  {"name":"Test A","opener":"Hey","basis":"read from 3 photos","expect":"must start","why":"bare hey"},
+  {"name":"Test B","opener":"Hey Test, you look gorgeous in that photo. How are you?","basis":"read from 3 photos","expect":"looks","why":"looks compliment"},
+  {"name":"Test C","opener":"Hey Test, where was this taken? What were you doing? Who took it?","basis":"read from 3 photos","expect":"exactly one question","why":"three questions"},
+  {"name":"Test D","opener":"Hey Test, I noticed the red jacket and the cafe and the book and the hat and the dog and the window and the plant and the lamp and the chair behind you, which of them is your favourite?","basis":"read from 3 photos","expect":"over 25","why":"too long"},
+  {"name":"Test E","opener":"Hey Test, nice smile \u2014 want to chat?","basis":"read from 3 photos","expect":"looks","why":"smile compliment and dash"},
+  {"name":"Test F","opener":"Hey Other, red coat, snow. Cold or committed?","basis":"read from 3 photos","expect":"name does not match","why":"wrong name"}
+]

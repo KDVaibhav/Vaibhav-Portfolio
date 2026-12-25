@@ -1,0 +1,10 @@
+{
+  "lane": "up-shikohabad-brief",
+  "date": "2026-12-19",
+  "at": "2026-12-19T07:31+05:30",
+  "outcome": "findings",
+  "findings": 4,
+  "reported": "yes",
+  "ref": "UP+local Dec 19 section, gate-clean after tag fix",
+  "agent": "personal-gtm task agent"
+}

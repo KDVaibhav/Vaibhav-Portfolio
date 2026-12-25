@@ -1,0 +1,10 @@
+{
+  "lane": "content-trends-scan",
+  "date": "2026-12-21",
+  "at": "2026-12-21T09:15+05:30",
+  "outcome": "findings",
+  "findings": 5,
+  "reported": "yes",
+  "ref": "trends Dec 21 section plus 3 drafts",
+  "agent": "personal-gtm task agent"
+}

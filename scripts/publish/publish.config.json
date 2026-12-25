@@ -1,0 +1,73 @@
+{
+  "comment": "Postiz publishing config for the personal-GTM pipeline. Decisions 2026-10-19: all channels with per-channel content types (1A+), manual push command, no poller (2B), default slots (3A). Channel IDs are filled in after he connects each channel in his local Postiz UI; until then pushes for that channel skip cleanly.",
+  "postizUrl": "http://localhost:5055",
+  "minLeadHours": 12,
+  "channels": {
+    "x": {
+      "via": "postiz",
+      "channelId": null,
+      "slot": "18:30",
+      "contentTypes": [
+        "GTM/tech/distribution takes",
+        "metrics stories (hold-time)",
+        "build-in-public"
+      ],
+      "note": "personal X, needs OAuth app credentials in Postiz .env"
+    },
+    "linkedin": {
+      "via": "postiz",
+      "channelId": null,
+      "slot": "18:00",
+      "contentTypes": [
+        "same professional set as X, longer-form versions"
+      ],
+      "note": "personal LinkedIn, easiest OAuth in Postiz UI; slot 18:00 IST = 8:30 AM ET (dual-track timing, his steering 2026-10-19)"
+    },
+    "instagram": {
+      "via": "postiz",
+      "channelId": null,
+      "slot": "19:30",
+      "contentTypes": [
+        "carousels (pattern 9)",
+        "visual tech lessons"
+      ],
+      "note": "IG vaibhav.2028, needs professional account linked to a FB page"
+    },
+    "threads": {
+      "via": "postiz",
+      "channelId": null,
+      "slot": "18:30",
+      "contentTypes": [
+        "lighter versions of the X takes"
+      ],
+      "note": "supported by Postiz; usually connects through the same Meta login as IG"
+    },
+    "facebook": {
+      "via": "manual",
+      "channelId": null,
+      "slot": "12:00",
+      "contentTypes": [
+        "brand building for family/community: who he is, what he does (plain words), milestones, learning, values, trips, occasions"
+      ],
+      "note": "He posts himself (his decision 2B 2026-10-19) - Postiz reaches Pages/groups only and family content belongs on his personal profile"
+    },
+    "youtube": {
+      "via": "postiz",
+      "channelId": null,
+      "slot": "18:00",
+      "contentTypes": [
+        "physics explainers AND tech/AI explainers (his decision 4AB 2026-10-19); scripts from content/youtube/"
+      ],
+      "note": "not connected; needs Google OAuth in Postiz; his YouTube handle still not given"
+    },
+    "portfolio": {
+      "via": "manual",
+      "channelId": null,
+      "slot": null,
+      "contentTypes": [
+        "essays, projects, longer pieces for his personal website"
+      ],
+      "note": "NOT a Postiz channel - he publishes to the site himself (or a future RSS/webhook path); push script always skips via: manual"
+    }
+  }
+}

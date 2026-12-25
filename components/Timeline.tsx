@@ -4,7 +4,7 @@ import Link from "next/link";
 import MagicButton from "./ui/MagicButton";
 import { FaArrowRight } from "react-icons/fa";
 import {
-  LuCheckCircle as CheckCircle,
+  LuCircleCheck as CheckCircle,
   LuClock as Clock,
   LuCircle as Circle,
 } from "react-icons/lu";
