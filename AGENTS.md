@@ -96,5 +96,7 @@ This section is for Instinct only. If you are another agent, stop at the section
 
 - This file is the canonical rules file for the repository. Other rule files point here rather than restating these rules, so there is one place to correct.
 - When he states a rule in conversation, it is added here in the same working session, with a pull request, like any other change.
-- The daily repo reconcile checks this file against what he has said most recently and flags a rule that is missing or has drifted. A rule stated in chat but absent here is a drift finding, not a memory lapse.
+- The daily repo reconcile (`schedules/repo-reconcile.md`, 07:45 IST) is instructed to read the messages he sent since its last run and flag any standing rule he stated that is not in the private register or not in this file. That is a judgement step in a lane, not a script.
+- No code compares his chat, or the register, against this file today. Two things are missing, and neither should be assumed: a machine-readable export of the register's rules with a flag for the ones that belong here, and a check that fails when a flagged rule has no line in this file. Until both exist, a rule can be in the register and absent here, and only the lane's reading catches it.
+- What is automated is narrower: `node scripts/ops/drift.mjs artifacts` flags an artifact whose last commit predates the rule that governs it. No rule in `agents/rules/` names this file, so this file is outside that sweep.
 - If this file and his latest instruction disagree, his instruction wins, and this file is corrected rather than defended.
