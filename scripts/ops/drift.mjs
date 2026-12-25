@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Drift checks for this repo. Two of them.
+// Drift checks for this repo. Three of them.
 //
 // 1. Scores over ops/scores/. A floor breach is flagged at once. A downward trend is flagged only after 8 scored
 //    runs: the mean of the last 4 against the mean of the 4 before, worse by more than 10 percent, or 3 worsening
@@ -12,8 +12,14 @@
 //    version that governs it is STALE: the rule moved and the thing the rule is about has not been written since.
 //    A skill under agents/skills/ joins the sweep by declaring the same two header lines and a `Governs:` line.
 //
+// 3. The rules register. docs/me/rules.json is the machine-readable export of his private rules register, one record
+//    per rule with a flag saying whether AGENTS.md must carry it. This check keeps the two in step, in both
+//    directions: a flagged rule with no line in AGENTS.md, and a line in AGENTS.md with no rule behind it. A rule
+//    that names a restricted company never reaches the export, so it is not expected in the file either.
+//
 //    node scripts/ops/drift.mjs check [--lane L] [--file-findings]        exit 1 when anything is flagged
 //    node scripts/ops/drift.mjs artifacts [--file-findings] [--json]      exit 1 when any artifact is stale
+//    node scripts/ops/drift.mjs rules [--json]                            exit 1 when AGENTS.md and the export disagree
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve, sep } from 'node:path';
@@ -161,6 +167,67 @@ export const COVERAGE_NOTE = [
     'does not check content: a commit after the rule changed only means someone wrote to the artifact, not that it follows the rule.',
 ].join(' ');
 
+// ---- The rules register and AGENTS.md -------------------------------------------------------------------------
+// docs/me/rules.json is written by scripts/ops/rules-export.mjs from the private register. AGENTS.md is the rules
+// file any agent reads. Two failures matter and they point opposite ways:
+//   - a rule the export flags for this file has no line here: the file is behind the rules he has given;
+//   - a line here carries a slug no rule behind it flags: the file is asserting something nobody said.
+// A numbered rule must carry a slug or be tagged [default], because a default is my own judgement and has no
+// register entry to point at. What this cannot see: a rule he stated in chat that nobody wrote down. That is the
+// reading step in schedules/repo-reconcile.md, check 7.
+export const REGISTER_EXPORT = 'docs/me/rules.json';
+export const RULES_FILE = 'AGENTS.md';
+const MARKER = /<!--\s*rule:\s*([^>]*?)\s*-->/g;
+
+export function parseRulesFile(text) {
+    const markers = [];
+    const numbered = [];
+    text.split('\n').forEach((raw, i) => {
+        const slugs = [...raw.matchAll(MARKER)].flatMap((m) => m[1].split(',').map((x) => x.trim()).filter(Boolean));
+        for (const slug of slugs) markers.push({ slug, line: i + 1 });
+        const n = raw.match(/^(\d+)\.\s+(.*)$/);
+        if (n) numbered.push({ n: +n[1], line: i + 1, slugs, isDefault: /\[default\]/.test(n[2]) });
+    });
+    return { markers, numbered };
+}
+
+export function rulesDrift({ root = ROOT } = {}) {
+    const empty = { problems: [], published: 0, withheld: 0, carried: 0, checks: 0, marked: 0, numbered: 0 };
+    const regPath = join(root, REGISTER_EXPORT);
+    const filePath = join(root, RULES_FILE);
+    if (!existsSync(regPath)) return { ...empty, checks: 1, problems: [{ kind: 'NO EXPORT', detail: `${REGISTER_EXPORT} is missing; run node scripts/ops/rules-export.mjs` }] };
+    if (!existsSync(filePath)) return { ...empty, checks: 1, problems: [{ kind: 'NO FILE', detail: `${RULES_FILE} is missing` }] };
+
+    const reg = JSON.parse(readFileSync(regPath, 'utf8'));
+    const rules = reg.rules ?? [];
+    const flagged = rules.filter((r) => r.inAgents);
+    const { markers, numbered } = parseRulesFile(readFileSync(filePath, 'utf8'));
+    const bySlug = new Map(rules.filter((r) => r.slug).map((r) => [r.slug, r]));
+    const marked = new Set(markers.map((m) => m.slug));
+    const problems = [];
+    let checks = 0;
+
+    for (const r of flagged) {
+        checks++;
+        if (!r.slug) { problems.push({ kind: 'NO SLUG', detail: `"${r.rule}" is flagged for ${RULES_FILE} and the export gives it no slug` }); continue; }
+        if (!marked.has(r.slug)) problems.push({ kind: 'NOT IN FILE', slug: r.slug, detail: `"${r.rule}" (${r.source}, ${r.date})` });
+    }
+    const seen = new Set();
+    for (const m of markers) {
+        checks++;
+        if (seen.has(m.slug)) problems.push({ kind: 'DUPLICATE', slug: m.slug, detail: `${RULES_FILE} line ${m.line} carries a slug another line already carries` });
+        seen.add(m.slug);
+        const r = bySlug.get(m.slug);
+        if (!r || !r.inAgents) problems.push({ kind: 'NO SOURCE', slug: m.slug, detail: `${RULES_FILE} line ${m.line} carries a slug that no rule in ${REGISTER_EXPORT} flags for this file` });
+    }
+    for (const n of numbered) {
+        checks++;
+        if (n.slugs.length || n.isDefault) continue;
+        problems.push({ kind: 'UNTAGGED', detail: `${RULES_FILE} rule ${n.n} (line ${n.line}) carries no register slug and is not tagged [default]` });
+    }
+    return { problems, published: rules.length, withheld: reg.withheld?.count ?? 0, carried: flagged.length, checks, marked: markers.length, numbered: numbered.length };
+}
+
 function args(argv) { const o = {}; for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) o[argv[i].slice(2)] = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true; return o; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const [cmd, ...rest] = process.argv.slice(2); const o = args(rest);
@@ -181,7 +248,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         }
         process.exit(r.stale.length ? 1 : 0);
     }
-    if (cmd !== 'check') { console.error('usage: drift.mjs check [--lane L] [--file-findings] | drift.mjs artifacts [--file-findings] [--json]'); process.exit(2); }
+    if (cmd === 'rules') {
+        const r = rulesDrift();
+        const pass = r.checks - r.problems.length;
+        if (o.json) { console.log(JSON.stringify({ published: r.published, withheld: r.withheld, carried: r.carried, marked: r.marked, numbered: r.numbered, total: r.checks, pass, problems: r.problems })); process.exit(r.problems.length ? 1 : 0); }
+        console.log(`Rules register: ${r.published} rule(s) exported, ${r.withheld} withheld in the private register, ${r.carried} carried by ${RULES_FILE} in ${r.marked} line(s), ${r.numbered} numbered rule(s).`);
+        for (const p of r.problems) console.log(`  ${p.kind.padEnd(12)} ${p.slug ? `${p.slug}: ` : ''}${p.detail}`);
+        console.log(r.problems.length ? `  ${r.problems.length} problem(s): ${RULES_FILE} and the register disagree.` : `  No problem: every flagged rule has a line here, and every line here has a rule behind it.`);
+        process.exit(r.problems.length ? 1 : 0);
+    }
+    if (cmd !== 'check') { console.error('usage: drift.mjs check [--lane L] [--file-findings] | drift.mjs artifacts [--file-findings] [--json] | drift.mjs rules [--json]'); process.exit(2); }
     const lanes = o.lane ? [o.lane] : Object.keys(targets());
     const all = lanes.flatMap((l) => drift(l));
     for (const f of all) {
